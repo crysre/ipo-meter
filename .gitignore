@@ -1,0 +1,5 @@
+node_modules/
+data/ipos.prev.json
+data/*.tmp-*
+.DS_Store
+.env

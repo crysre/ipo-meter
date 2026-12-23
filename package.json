@@ -1,0 +1,16 @@
+{
+  "name": "ipo-gmp-chart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified Indian IPO GMP chart - mainboard and SME, with a server-side snapshot refreshed every 4 hours",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "refresh": "node scripts/refresh.js",
+    "verify": "node test/verify.js"
+  },
+  "license": "MIT"
+}

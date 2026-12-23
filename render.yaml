@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ipo-gmp-chart
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: REFRESH_HOURS
+        value: "4"
