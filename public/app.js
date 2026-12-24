@@ -96,7 +96,42 @@
 
   function subscriptionLabel(value) {
     if (value === null || value === undefined || !isFinite(value)) return 'Not available';
-    return Number(value).toFixed(2) + '×';
+    return (Math.round(value * 100) / 100).toFixed(2) + '×';
+  }
+
+  var fieldLabels = {
+    dates: 'Bidding dates', issueSizeCr: 'Issue size', listingDate: 'Listing date',
+    priceBand: 'Price band', priceUpper: 'Upper price', subscription: 'Subscription',
+    type: 'IPO type', lotSize: 'Lot size', minLots: 'Minimum lots', retailMin: 'Retail minimum',
+  };
+
+  function sourceValue(field, value) {
+    switch (field) {
+      case 'dates': return value.map(dateLabel).join(' – ');
+      case 'listingDate': return dateLabel(value);
+      case 'priceBand': return value.map(money).join(' – ');
+      case 'priceUpper':
+      case 'retailMin': return money(value);
+      case 'issueSizeCr': return money(value) + ' Cr';
+      case 'subscription': return subscriptionLabel(value);
+      default: return String(value);
+    }
+  }
+
+  function sourceComparison(conflicts) {
+    if (!conflicts || !conflicts.length) return '';
+    var tied = conflicts.some(function (item) { return item.method === 'tie'; });
+    var summary = tied ? 'No consensus' : 'Compare sources';
+    var labels = conflicts.map(function (item) { return fieldLabels[item.field]; });
+    return '<details class="comparison"><summary>' + summary + ' · ' + esc(labels.join(', ')) + '</summary>' +
+      conflicts.map(function (item) {
+        var note = item.method === 'tie' ? 'No majority. Verify with the issuer.' : 'Majority used';
+        return '<p><strong>' + esc(fieldLabels[item.field]) + '</strong> · ' + note + '</p>' +
+          item.choices.map(function (choice, index) {
+            return '<div>' + (index === 0 ? 'Shown · ' : '') + esc(sourceValue(item.field, choice.value)) +
+              ' · ' + esc(choice.sources.join(', ')) + '</div>';
+          }).join('');
+      }).join('') + '</details>';
   }
 
   /* Same grouping rules as the server: live, upcoming, closed, listed. */
@@ -266,6 +301,7 @@
       '<p class="est">' + est + '</p>' + breakdown +
       '<div class="retail">' + retail + '</div>' +
       '<div class="details">' + details + '</div>' +
+      sourceComparison(ipo.conflicts) +
     '</article>';
   }
 

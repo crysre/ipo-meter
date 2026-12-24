@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node server.js",
     "refresh": "node scripts/refresh.js",
-    "test": "node --test test/regression.test.js",
+    "test": "node --test test/regression.test.js test/reconciliation.test.js",
     "verify": "node test/verify.js"
   },
   "license": "MIT"

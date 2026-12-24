@@ -368,6 +368,24 @@ a:focus-visible {
   color: var(--muted);
 }
 
+.comparison {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.comparison summary {
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.comparison p { margin: 8px 0 2px; }
+
 .gmp { flex: 0 0 auto; text-align: right; }
 
 .gmp-pct {

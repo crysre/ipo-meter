@@ -7,7 +7,7 @@ The chart never scrapes in the browser. A small Node service rebuilds a snapshot
 ```
 browser  ──GET /api/ipos──▶  server  ──▶  data/ipos.json
                                │
-                               └── every 4h: alphave.in + ipomaster.net ──▶ merge ──▶ snapshot
+                               └── every 4h: Alphave + IPO Master + 5paisa ──▶ merge ──▶ snapshot
 ```
 
 ## Run it locally
@@ -25,7 +25,7 @@ npm start            # http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm run refresh` | One fetch + merge + write, then exit. Used by cron and CI. |
-| `npm test` | Offline regression tests for parsers, calculations and refresh failures. |
+| `npm test` | Offline regression tests for parsers, source conflicts, calculations and refresh failures. |
 | `npm run verify` | Data checks: the maths, the grouping rules, "never invent a value". |
 | `PORT=8080 npm start` | Serve on another port. |
 
@@ -81,18 +81,20 @@ WantedBy=multi-user.target
 | Source | Used for |
 | --- | --- |
 | [alphave.in/ipo](https://www.alphave.in/ipo) | Bidding dates, listing date, price band, lot basis, subscription, and one GMP reading per IPO |
-| [ipomaster.net](https://ipomaster.net/) | A second GMP reading, the exchange, an exact issue size, and SME issues alphave does not list |
+| [ipomaster.net](https://ipomaster.net/) | A second GMP reading, exchange, bidding dates, lot and price information, issue size and subscription |
+| [5paisa](https://www.5paisa.com/ipo/initial-public-offerings) | Bidding dates and issue size, plus listing date, price band, lot information and total subscription where available |
 
-Both are fetched with a normal browser user agent, parsed by small regex adapters in `lib/adapters/`, and merged in `lib/merge.js`. chittorgarh.com and ipowatch.in are linked in the footer as reference sources but are not parsed: chittorgarh blocks automated fetches, and ipowatch's GMP page returned no usable HTML when this was built.
+The adapters read public pages in parallel. 5paisa embeds issue records in its page data. The adapter reads the upcoming, open and awaiting-listing records as JSON and converts rupees to crores. It skips drafts and historical results. A retail subscription multiple cannot substitute for the total.
 
-Merge rules, in order of precedence:
+### Resolving disagreements
 
-- Dates, lot basis and listing date come from alphave.in, the only source publishing a listing date.
-- Exchange comes from ipomaster.net, the only source publishing it.
-- Issue size: the exact crore figure wins over a rounded one (`₹3,409.50 Cr` over `₹3.59K Cr`).
+- Match normalized company names and count each source once per IPO. For each field, use the majority of valid reports. Compare opening and closing dates as one pair, and lower and upper prices as one pair. Only consider a listing date after the selected closing date.
+- If reports tie, prefer 5paisa, then IPO Master, then Alphave. The card flags ties and shows alternatives. A single valid report can supply a missing field. Always check the issuer's documents before relying on a disputed figure.
+- Prefer full crore amounts over abbreviated values such as `₹3.59K Cr`. Compare issue sizes and total subscriptions to two decimal places. Compute derived figures after resolving prices and lot sizes.
+- A card's expandable source comparison corresponds to the API's `conflicts` array. Each entry includes a field, the selection method and the competing values with their sources. The first choice is the displayed value. Descriptive names and symbols retain Alphave's spelling when available.
 - GMP uses the median of all numeric readings, including discounts and explicit zeros. Missing readings are excluded. The chart shows individual values when sources disagree.
 
-Nothing is invented. A field neither source published is stored as `null` and shown as "Not available": NDR InvIT Trust, for example, has no published lot size, so it has no retail minimum.
+Missing quotes and lot sizes remain `null` and display as "Not available".
 
 ### Numbers the app computes itself
 
@@ -103,7 +105,7 @@ Nothing is invented. A field neither source published is stored as `null` and sh
 
 ## Failure behaviour
 
-- A source that fails is recorded in `snapshot.sources` with its error; the other source still updates the chart.
+- The snapshot records any source failure in `sources`. The remaining sources can still update the chart.
 - If no source returns anything usable, the refresh is rejected and the previous snapshot is left untouched, so the page never goes empty. `data/ipos.prev.json` keeps the last good copy.
 - The page checks for stale data on open and every 15 minutes while visible. It flags overdue data and source failures.
 - Refreshing never resets the selected tab.
@@ -116,7 +118,8 @@ lib/fetchHtml.js               dependency-free HTTPS GET with redirects and time
 lib/parse.js                   HTML-to-text and number/date helpers
 lib/adapters/alphave.js        alphave.in adapter
 lib/adapters/ipomaster.js      ipomaster.net adapter
-lib/adapters/index.js          adapter order (also the field-priority order)
+lib/adapters/fivepaisa.js      5paisa public issue data
+lib/adapters/index.js          registered adapters
 lib/merge.js                   one record per company, median GMP, derived numbers
 lib/derive.js                  GMP %, retail minimum, estimated listing, grouping
 lib/refresh.js                 the pipeline: fetch, merge, derive, write

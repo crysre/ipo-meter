@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-24T21:54:14.471Z",
-  "fetchedAtIst": "25 Dec 2026, 03:24 am",
+  "fetchedAt": "2026-12-24T22:09:28.955Z",
+  "fetchedAtIst": "25 Dec 2026, 03:39 am",
   "today": "2026-12-25",
   "refreshHours": 4,
   "sources": [
@@ -18,13 +18,20 @@
       "url": "https://ipomaster.net/",
       "ok": true,
       "count": 13
+    },
+    {
+      "id": "fivepaisa",
+      "name": "5paisa.com",
+      "url": "https://www.5paisa.com/ipo/initial-public-offerings",
+      "ok": true,
+      "count": 14
     }
   ],
   "counts": {
     "total": 14,
     "live": 0,
-    "upcoming": 4,
-    "closed": 10,
+    "upcoming": 5,
+    "closed": 9,
     "listed": 0
   },
   "ipos": [
@@ -41,7 +48,7 @@
       "minLots": 1,
       "issueSizeCr": 1100,
       "issueSizeLabel": "₹1,100 Cr",
-      "subscription": 103.273,
+      "subscription": 103.27,
       "openDate": "2026-12-18",
       "closeDate": "2026-12-22",
       "listingDate": "2026-12-28",
@@ -64,25 +71,47 @@
       "retailLotSize": 27,
       "retailBasis": "source",
       "estListing": 810,
+      "conflicts": [
+        {
+          "field": "subscription",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 103.27,
+              "sources": [
+                "5paisa.com",
+                "alphave.in"
+              ]
+            },
+            {
+              "value": 108.72,
+              "sources": [
+                "ipomaster.net"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
     {
       "id": "ndr-invit-trust",
-      "key": "ndrinvittrust",
+      "key": "ndrinvit",
       "name": "NDR InvIT Trust",
       "type": "Mainboard",
       "symbol": "NDRINVIT",
-      "exchange": null,
+      "exchange": "NSE & BSE",
       "priceLower": 144,
       "priceUpper": 145,
       "lotSize": null,
       "minLots": 1,
-      "issueSizeCr": 755.21,
-      "issueSizeLabel": "₹755.21 Cr",
+      "issueSizeCr": 750,
+      "issueSizeLabel": "₹750 Cr",
       "subscription": 1.29,
       "openDate": "2026-12-18",
       "closeDate": "2026-12-22",
@@ -102,8 +131,29 @@
       "retailLotSize": null,
       "retailBasis": "unavailable",
       "estListing": 145,
+      "conflicts": [
+        {
+          "field": "issueSizeCr",
+          "method": "tie",
+          "choices": [
+            {
+              "value": 750,
+              "sources": [
+                "5paisa.com"
+              ]
+            },
+            {
+              "value": 755.21,
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
-        "https://www.alphave.in/ipo"
+        "https://www.alphave.in/ipo",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -120,7 +170,7 @@
       "minLots": 2,
       "issueSizeCr": 18.74,
       "issueSizeLabel": "₹18.74 Cr",
-      "subscription": 9.425,
+      "subscription": 9.44,
       "openDate": "2026-12-18",
       "closeDate": "2026-12-22",
       "listingDate": "2026-12-28",
@@ -143,9 +193,36 @@
       "retailLotSize": 1600,
       "retailBasis": "source",
       "estListing": 75,
+      "conflicts": [
+        {
+          "field": "subscription",
+          "method": "tie",
+          "choices": [
+            {
+              "value": 9.44,
+              "sources": [
+                "5paisa.com"
+              ]
+            },
+            {
+              "value": 10.17,
+              "sources": [
+                "ipomaster.net"
+              ]
+            },
+            {
+              "value": 9.425,
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -185,9 +262,31 @@
       "retailLotSize": 1200,
       "retailBasis": "source",
       "estListing": 122.5,
+      "conflicts": [
+        {
+          "field": "subscription",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 3.75,
+              "sources": [
+                "5paisa.com",
+                "alphave.in"
+              ]
+            },
+            {
+              "value": 3.95,
+              "sources": [
+                "ipomaster.net"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -204,7 +303,7 @@
       "minLots": 2,
       "issueSizeCr": 33.18,
       "issueSizeLabel": "₹33.18 Cr",
-      "subscription": 1.111,
+      "subscription": 1.11,
       "openDate": "2026-12-21",
       "closeDate": "2026-12-23",
       "listingDate": "2026-12-29",
@@ -227,9 +326,31 @@
       "retailLotSize": 1600,
       "retailBasis": "source",
       "estListing": 72,
+      "conflicts": [
+        {
+          "field": "subscription",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 1.11,
+              "sources": [
+                "5paisa.com",
+                "alphave.in"
+              ]
+            },
+            {
+              "value": 1.21,
+              "sources": [
+                "ipomaster.net"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -244,9 +365,9 @@
       "priceUpper": 142,
       "lotSize": 105,
       "minLots": 1,
-      "issueSizeCr": 423.88,
-      "issueSizeLabel": "₹423.88 Cr",
-      "subscription": 42.688,
+      "issueSizeCr": 400,
+      "issueSizeLabel": "₹400 Cr",
+      "subscription": 42.69,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -269,9 +390,50 @@
       "retailLotSize": 105,
       "retailBasis": "source",
       "estListing": 151.5,
+      "conflicts": [
+        {
+          "field": "issueSizeCr",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 400,
+              "sources": [
+                "5paisa.com",
+                "ipomaster.net"
+              ]
+            },
+            {
+              "value": 423.88,
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
+        },
+        {
+          "field": "subscription",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 42.69,
+              "sources": [
+                "5paisa.com",
+                "alphave.in"
+              ]
+            },
+            {
+              "value": 45.24,
+              "sources": [
+                "ipomaster.net"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -288,7 +450,7 @@
       "minLots": 1,
       "issueSizeCr": 134.64,
       "issueSizeLabel": "₹134.64 Cr",
-      "subscription": 6.518,
+      "subscription": 6.52,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -311,9 +473,11 @@
       "retailLotSize": 110,
       "retailBasis": "source",
       "estListing": 143.25,
+      "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -329,8 +493,8 @@
       "lotSize": 153,
       "minLots": 1,
       "issueSizeCr": 3409.5,
-      "issueSizeLabel": "₹3,409.50 Cr",
-      "subscription": 1.742,
+      "issueSizeLabel": "₹3,409.5 Cr",
+      "subscription": 1.74,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -353,9 +517,31 @@
       "retailLotSize": 153,
       "retailBasis": "source",
       "estListing": 99,
+      "conflicts": [
+        {
+          "field": "subscription",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 1.74,
+              "sources": [
+                "5paisa.com",
+                "alphave.in"
+              ]
+            },
+            {
+              "value": 1.84,
+              "sources": [
+                "ipomaster.net"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -372,7 +558,7 @@
       "minLots": 2,
       "issueSizeCr": 47.47,
       "issueSizeLabel": "₹47.47 Cr",
-      "subscription": 1.422,
+      "subscription": 1.28,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -395,47 +581,36 @@
       "retailLotSize": 1600,
       "retailBasis": "source",
       "estListing": 84,
-      "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
-      ],
-      "group": "closed"
-    },
-    {
-      "id": "utazzo-services",
-      "key": "utazzoservices",
-      "name": "Utazzo Services",
-      "type": "SME",
-      "symbol": "UTAZZO",
-      "exchange": "BSE",
-      "priceLower": 63,
-      "priceUpper": 63,
-      "lotSize": 2000,
-      "minLots": 2,
-      "issueSizeCr": 17.49,
-      "issueSizeLabel": "₹17.49 Cr",
-      "subscription": null,
-      "openDate": "2026-12-24",
-      "closeDate": "2026-12-24",
-      "listingDate": "2027-01-04",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "single source",
-      "gmpSources": [
+      "conflicts": [
         {
-          "source": "ipomaster.net",
-          "gmp": 0
+          "field": "subscription",
+          "method": "tie",
+          "choices": [
+            {
+              "value": 1.28,
+              "sources": [
+                "5paisa.com"
+              ]
+            },
+            {
+              "value": 0.95,
+              "sources": [
+                "ipomaster.net"
+              ]
+            },
+            {
+              "value": 1.422,
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
         }
       ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": 252000,
-      "retailLots": 2,
-      "retailLotSize": 2000,
-      "retailBasis": "source",
-      "estListing": 63,
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
     },
@@ -475,9 +650,11 @@
       "retailLotSize": 1600,
       "retailBasis": "source",
       "estListing": 91,
+      "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "upcoming"
     },
@@ -517,9 +694,11 @@
       "retailLotSize": 56,
       "retailBasis": "source",
       "estListing": 283,
+      "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "upcoming"
     },
@@ -559,9 +738,31 @@
       "retailLotSize": 260,
       "retailBasis": "source",
       "estListing": 57,
+      "conflicts": [
+        {
+          "field": "issueSizeCr",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 150.48,
+              "sources": [
+                "5paisa.com",
+                "alphave.in"
+              ]
+            },
+            {
+              "value": 150.43,
+              "sources": [
+                "ipomaster.net"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "upcoming"
     },
@@ -576,8 +777,8 @@
       "priceUpper": 106,
       "lotSize": 141,
       "minLots": 1,
-      "issueSizeCr": 453,
-      "issueSizeLabel": "₹453 Cr",
+      "issueSizeCr": 435,
+      "issueSizeLabel": "₹435 Cr",
       "subscription": null,
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
@@ -601,9 +802,97 @@
       "retailLotSize": 141,
       "retailBasis": "source",
       "estListing": 106,
+      "conflicts": [
+        {
+          "field": "issueSizeCr",
+          "method": "majority",
+          "choices": [
+            {
+              "value": 435,
+              "sources": [
+                "5paisa.com",
+                "ipomaster.net"
+              ]
+            },
+            {
+              "value": 453,
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
+        }
+      ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
+      ],
+      "group": "upcoming"
+    },
+    {
+      "id": "utazzo-services",
+      "key": "utazzoservices",
+      "name": "Utazzo Services",
+      "type": "SME",
+      "symbol": "UTAZZO",
+      "exchange": "BSE",
+      "priceLower": 63,
+      "priceUpper": 63,
+      "lotSize": 2000,
+      "minLots": 2,
+      "issueSizeCr": 17.49,
+      "issueSizeLabel": "₹17.49 Cr",
+      "subscription": null,
+      "openDate": "2026-12-28",
+      "closeDate": "2026-12-30",
+      "listingDate": "2027-01-04",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "single source",
+      "gmpSources": [
+        {
+          "source": "ipomaster.net",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": 252000,
+      "retailLots": 2,
+      "retailLotSize": 2000,
+      "retailBasis": "source",
+      "estListing": 63,
+      "conflicts": [
+        {
+          "field": "dates",
+          "method": "majority",
+          "choices": [
+            {
+              "value": [
+                "2026-12-28",
+                "2026-12-30"
+              ],
+              "sources": [
+                "5paisa.com",
+                "ipomaster.net"
+              ]
+            },
+            {
+              "value": [
+                "2026-12-24",
+                "2026-12-24"
+              ],
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://www.alphave.in/ipo",
+        "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "upcoming"
     }

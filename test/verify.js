@@ -7,6 +7,7 @@
  */
 const assert = require('assert');
 const store = require('../lib/store');
+const { validDate, parseCrores } = require('../lib/parse');
 const { groupOf, todayIst } = require('../lib/derive');
 
 const snapshot = store.readSnapshot();
@@ -41,8 +42,34 @@ ok('every IPO has a name and a type', () => {
 
 ok('every IPO has an open and a close date', () => {
   for (const ipo of ipos) {
-    assert(/^\d{4}-\d{2}-\d{2}$/.test(ipo.openDate || ''), `bad open date for ${ipo.name}`);
-    assert(/^\d{4}-\d{2}-\d{2}$/.test(ipo.closeDate || ''), `bad close date for ${ipo.name}`);
+    assert(validDate(ipo.openDate) && validDate(ipo.closeDate), ipo.name);
+    assert(ipo.openDate <= ipo.closeDate, ipo.name);
+    if (ipo.listingDate) assert(validDate(ipo.listingDate) && ipo.closeDate < ipo.listingDate, ipo.name);
+  }
+});
+
+ok('issue size labels match the stored crore amounts', () => {
+  for (const ipo of ipos) {
+    assert.strictEqual(parseCrores(ipo.issueSizeLabel), ipo.issueSizeCr, ipo.name);
+    if (ipo.issueSizeCr !== null) assert(ipo.issueSizeCr > 0, ipo.name);
+  }
+});
+
+ok('source conflicts show distinct voters and the selected value', () => {
+  const sources = snapshot.sources.filter(s => s.ok).map(s => s.name);
+  for (const ipo of ipos) {
+    for (const { field, method, choices } of ipo.conflicts) {
+      assert(choices.length > 1, ipo.name);
+      const names = choices.flatMap(choice => choice.sources);
+      assert.strictEqual(new Set(names).size, names.length, ipo.name);
+      assert(names.every(name => sources.includes(name)), ipo.name);
+      const votes = choices[0].sources.length;
+      assert(choices.every(c => c.sources.length > 0 && c.sources.length <= votes), ipo.name);
+      assert.strictEqual(method, votes * 2 > names.length ? 'majority' : 'tie', ipo.name);
+      const value = field === 'dates' ? [ipo.openDate, ipo.closeDate] :
+        field === 'priceBand' ? [ipo.priceLower, ipo.priceUpper] : ipo[field];
+      assert.deepStrictEqual(value, choices[0].value, ipo.name + ': ' + field);
+    }
   }
 });
 

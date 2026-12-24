@@ -45,7 +45,7 @@ for (const [inputs, expected] of [
 }
 
 test('a conflicting quote changes the derived percentage and estimate', () => {
-  const base = { name: 'Example Limited', openDate: '2024-01-01', priceUpper: 81 };
+  const base = { name: 'Example Limited', type: 'SME', openDate: '2024-01-01', closeDate: '2024-01-03', priceUpper: 81 };
   const rows = mergeAll([{ ...base, sourceId: 'alphave', gmp: 20 },
     { ...base, sourceId: 'ipomaster', gmp: 0 }]);
   assert.equal(rows.length, 1);
@@ -76,7 +76,7 @@ test('one IPO from one source verifies even years after the snapshot date', asyn
   const row = { name: 'Example Limited', type: 'SME', sourceId: 'alphave', gmp: -6,
     priceUpper: 100, lotSize: 1000, openDate: '2024-01-01', closeDate: '2024-01-03' };
   t.mock.method(adapters[0], 'load', async () => [row]);
-  t.mock.method(adapters[1], 'load', async () => { throw Error('offline'); });
+  for (const adapter of adapters.slice(1)) t.mock.method(adapter, 'load', async () => { throw Error('offline'); });
   t.mock.method(store, 'writeSnapshot', () => {});
   const snapshot = await run();
   assert.equal(snapshot.sources[1].ok, false);
