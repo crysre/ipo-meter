@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-23T19:02:17.592Z",
-  "fetchedAtIst": "24 Dec 2026, 12:32 am",
+  "fetchedAt": "2026-12-24T05:53:00.994Z",
+  "fetchedAtIst": "24 Dec 2026, 11:23 am",
   "today": "2026-12-24",
   "refreshHours": 4,
   "sources": [
@@ -17,7 +17,7 @@
       "name": "ipomaster.net",
       "url": "https://ipomaster.net/",
       "ok": true,
-      "count": 18
+      "count": 13
     }
   ],
   "counts": {
@@ -34,28 +34,24 @@
       "name": "Carlsberg India Limited",
       "type": "Mainboard",
       "symbol": "CARLINDIA",
-      "exchange": "BSE & NSE",
-      "priceLower": 404,
+      "exchange": null,
+      "priceLower": 425,
       "priceUpper": 425,
       "lotSize": 35,
       "minLots": 1,
-      "issueSizeCr": 3672.8,
-      "issueSizeLabel": "₹3,672.80 Cr",
+      "issueSizeCr": 3670,
+      "issueSizeLabel": "₹3.67K Cr",
       "subscription": 64.759,
       "openDate": "2026-12-17",
       "closeDate": "2026-12-21",
       "listingDate": "2026-12-24",
-      "gmp": 100.5,
-      "gmpPercent": 23.6,
-      "gmpMethod": "median",
+      "gmp": 98,
+      "gmpPercent": 23.1,
+      "gmpMethod": "single source",
       "gmpSources": [
         {
           "source": "alphave.in",
           "gmp": 98
-        },
-        {
-          "source": "ipomaster.net",
-          "gmp": 103
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -63,10 +59,9 @@
       "retailLots": 1,
       "retailLotSize": 35,
       "retailBasis": "source",
-      "estListing": 525.5,
+      "estListing": 523,
       "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://www.alphave.in/ipo"
       ],
       "group": "closed"
     },
@@ -76,8 +71,8 @@
       "name": "Ujin Pharma Limited",
       "type": "Mainboard",
       "symbol": "UJINPHARMA",
-      "exchange": "BSE & NSE",
-      "priceLower": 145,
+      "exchange": null,
+      "priceLower": 153,
       "priceUpper": 153,
       "lotSize": 90,
       "minLots": 1,
@@ -87,17 +82,13 @@
       "openDate": "2026-12-17",
       "closeDate": "2026-12-21",
       "listingDate": "2026-12-24",
-      "gmp": 6.75,
-      "gmpPercent": 4.4,
-      "gmpMethod": "median",
+      "gmp": 7,
+      "gmpPercent": 4.6,
+      "gmpMethod": "single source",
       "gmpSources": [
         {
           "source": "alphave.in",
           "gmp": 7
-        },
-        {
-          "source": "ipomaster.net",
-          "gmp": 6.5
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -105,10 +96,9 @@
       "retailLots": 1,
       "retailLotSize": 90,
       "retailBasis": "source",
-      "estListing": 159.75,
+      "estListing": 160,
       "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://www.alphave.in/ipo"
       ],
       "group": "closed"
     },
@@ -118,8 +108,8 @@
       "name": "APPL Containers Limited",
       "type": "Mainboard",
       "symbol": "APPLCONTNR",
-      "exchange": "BSE & NSE",
-      "priceLower": 774,
+      "exchange": null,
+      "priceLower": 819,
       "priceUpper": 819,
       "lotSize": 18,
       "minLots": 1,
@@ -129,17 +119,13 @@
       "openDate": "2026-12-17",
       "closeDate": "2026-12-21",
       "listingDate": "2026-12-24",
-      "gmp": 23.5,
-      "gmpPercent": 2.9,
-      "gmpMethod": "median",
+      "gmp": 25,
+      "gmpPercent": 3.1,
+      "gmpMethod": "single source",
       "gmpSources": [
         {
           "source": "alphave.in",
           "gmp": 25
-        },
-        {
-          "source": "ipomaster.net",
-          "gmp": 22
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -147,52 +133,9 @@
       "retailLots": 1,
       "retailLotSize": 18,
       "retailBasis": "source",
-      "estListing": 842.5,
+      "estListing": 844,
       "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
-      ],
-      "group": "closed"
-    },
-    {
-      "id": "hotel-polo-towers-limited",
-      "key": "hotelpolotowers",
-      "name": "Hotel Polo Towers Limited",
-      "type": "Mainboard",
-      "symbol": "HOTELPOLO",
-      "exchange": "BSE & NSE",
-      "priceLower": 255,
-      "priceUpper": 268,
-      "lotSize": 55,
-      "minLots": 1,
-      "issueSizeCr": 430.74,
-      "issueSizeLabel": "₹430.74 Cr",
-      "subscription": 1.094,
-      "openDate": "2026-12-17",
-      "closeDate": "2026-12-21",
-      "listingDate": "2026-12-24",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "median",
-      "gmpSources": [
-        {
-          "source": "alphave.in",
-          "gmp": 0
-        },
-        {
-          "source": "ipomaster.net",
-          "gmp": 0
-        }
-      ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": 14740,
-      "retailLots": 1,
-      "retailLotSize": 55,
-      "retailBasis": "source",
-      "estListing": 268,
-      "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://www.alphave.in/ipo"
       ],
       "group": "closed"
     },
@@ -202,8 +145,8 @@
       "name": "Harit Industries Limited",
       "type": "SME",
       "symbol": "HARITIND",
-      "exchange": "NSE",
-      "priceLower": 114,
+      "exchange": null,
+      "priceLower": 120,
       "priceUpper": 120,
       "lotSize": 1200,
       "minLots": 2,
@@ -215,14 +158,10 @@
       "listingDate": "2026-12-24",
       "gmp": 0,
       "gmpPercent": 0,
-      "gmpMethod": "median",
+      "gmpMethod": "single source",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 0
-        },
-        {
-          "source": "ipomaster.net",
           "gmp": 0
         }
       ],
@@ -233,8 +172,44 @@
       "retailBasis": "source",
       "estListing": 120,
       "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
+        "https://www.alphave.in/ipo"
+      ],
+      "group": "closed"
+    },
+    {
+      "id": "hotel-polo-towers-limited",
+      "key": "hotelpolotowers",
+      "name": "Hotel Polo Towers Limited",
+      "type": "Mainboard",
+      "symbol": "HOTELPOLO",
+      "exchange": null,
+      "priceLower": 268,
+      "priceUpper": 268,
+      "lotSize": 55,
+      "minLots": 1,
+      "issueSizeCr": 430.74,
+      "issueSizeLabel": "₹430.74 Cr",
+      "subscription": 1.094,
+      "openDate": "2026-12-17",
+      "closeDate": "2026-12-21",
+      "listingDate": "2026-12-24",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "single source",
+      "gmpSources": [
+        {
+          "source": "alphave.in",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": 14740,
+      "retailLots": 1,
+      "retailLotSize": 55,
+      "retailBasis": "source",
+      "estListing": 268,
+      "sourceUrls": [
+        "https://www.alphave.in/ipo"
       ],
       "group": "closed"
     },
@@ -281,6 +256,43 @@
       "group": "closed"
     },
     {
+      "id": "ndr-invit-trust",
+      "key": "ndrinvittrust",
+      "name": "NDR InvIT Trust",
+      "type": "Mainboard",
+      "symbol": "NDRINVIT",
+      "exchange": null,
+      "priceLower": 144,
+      "priceUpper": 145,
+      "lotSize": null,
+      "minLots": 1,
+      "issueSizeCr": 755.21,
+      "issueSizeLabel": "₹755.21 Cr",
+      "subscription": 1.29,
+      "openDate": "2026-12-18",
+      "closeDate": "2026-12-22",
+      "listingDate": "2026-12-31",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "single source",
+      "gmpSources": [
+        {
+          "source": "alphave.in",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": null,
+      "retailLots": null,
+      "retailLotSize": null,
+      "retailBasis": "unavailable",
+      "estListing": 145,
+      "sourceUrls": [
+        "https://www.alphave.in/ipo"
+      ],
+      "group": "closed"
+    },
+    {
       "id": "apar-advertisers",
       "key": "aparadvertisers",
       "name": "Apar Advertisers",
@@ -319,43 +331,6 @@
       "sourceUrls": [
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"
-      ],
-      "group": "closed"
-    },
-    {
-      "id": "ndr-invit-trust",
-      "key": "ndrinvittrust",
-      "name": "NDR InvIT Trust",
-      "type": "Mainboard",
-      "symbol": "NDRINVIT",
-      "exchange": null,
-      "priceLower": 144,
-      "priceUpper": 145,
-      "lotSize": null,
-      "minLots": 1,
-      "issueSizeCr": 755.21,
-      "issueSizeLabel": "₹755.21 Cr",
-      "subscription": 1.29,
-      "openDate": "2026-12-18",
-      "closeDate": "2026-12-22",
-      "listingDate": "2026-12-31",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "single source",
-      "gmpSources": [
-        {
-          "source": "alphave.in",
-          "gmp": 0
-        }
-      ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": null,
-      "retailLots": null,
-      "retailLotSize": null,
-      "retailBasis": "unavailable",
-      "estListing": 145,
-      "sourceUrls": [
-        "https://www.alphave.in/ipo"
       ],
       "group": "closed"
     },
@@ -456,7 +431,7 @@
       "minLots": 1,
       "issueSizeCr": 423.88,
       "issueSizeLabel": "₹423.88 Cr",
-      "subscription": 2.442,
+      "subscription": 4.837,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -498,7 +473,7 @@
       "minLots": 1,
       "issueSizeCr": 134.64,
       "issueSizeLabel": "₹134.64 Cr",
-      "subscription": 1.008,
+      "subscription": 1.603,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -540,7 +515,7 @@
       "minLots": 1,
       "issueSizeCr": 3409.5,
       "issueSizeLabel": "₹3,409.50 Cr",
-      "subscription": 0.252,
+      "subscription": 0.36,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -582,7 +557,7 @@
       "minLots": 2,
       "issueSizeCr": 47.47,
       "issueSizeLabel": "₹47.47 Cr",
-      "subscription": 1.097,
+      "subscription": 1.172,
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
@@ -696,48 +671,6 @@
       "group": "upcoming"
     },
     {
-      "id": "oswal-cables-limited",
-      "key": "oswalcables",
-      "name": "Oswal Cables Limited",
-      "type": "Mainboard",
-      "symbol": "OSWALCABLE",
-      "exchange": "BSE & NSE",
-      "priceLower": 100,
-      "priceUpper": 106,
-      "lotSize": 141,
-      "minLots": 1,
-      "issueSizeCr": 453,
-      "issueSizeLabel": "₹453 Cr",
-      "subscription": null,
-      "openDate": "2026-12-28",
-      "closeDate": "2026-12-30",
-      "listingDate": "2027-01-04",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "median",
-      "gmpSources": [
-        {
-          "source": "alphave.in",
-          "gmp": 0
-        },
-        {
-          "source": "ipomaster.net",
-          "gmp": 0
-        }
-      ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": 14946,
-      "retailLots": 1,
-      "retailLotSize": 141,
-      "retailBasis": "source",
-      "estListing": 106,
-      "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
-      ],
-      "group": "upcoming"
-    },
-    {
       "id": "shriram-food-industry-limited",
       "key": "shriramfoodindustry",
       "name": "Shriram Food Industry Limited",
@@ -773,6 +706,48 @@
       "retailLotSize": 260,
       "retailBasis": "source",
       "estListing": 57,
+      "sourceUrls": [
+        "https://www.alphave.in/ipo",
+        "https://ipomaster.net/"
+      ],
+      "group": "upcoming"
+    },
+    {
+      "id": "oswal-cables-limited",
+      "key": "oswalcables",
+      "name": "Oswal Cables Limited",
+      "type": "Mainboard",
+      "symbol": "OSWALCABLE",
+      "exchange": "BSE & NSE",
+      "priceLower": 100,
+      "priceUpper": 106,
+      "lotSize": 141,
+      "minLots": 1,
+      "issueSizeCr": 453,
+      "issueSizeLabel": "₹453 Cr",
+      "subscription": null,
+      "openDate": "2026-12-28",
+      "closeDate": "2026-12-30",
+      "listingDate": "2027-01-04",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "median",
+      "gmpSources": [
+        {
+          "source": "alphave.in",
+          "gmp": 0
+        },
+        {
+          "source": "ipomaster.net",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": 14946,
+      "retailLots": 1,
+      "retailLotSize": 141,
+      "retailBasis": "source",
+      "estListing": 106,
       "sourceUrls": [
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"
