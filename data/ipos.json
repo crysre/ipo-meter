@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-24T15:29:12.741Z",
-  "fetchedAtIst": "24 Dec 2026, 08:59 pm",
-  "today": "2026-12-24",
+  "fetchedAt": "2026-12-24T21:06:04.895Z",
+  "fetchedAtIst": "25 Dec 2026, 02:36 am",
+  "today": "2026-12-25",
   "refreshHours": 4,
   "sources": [
     {
@@ -22,9 +22,9 @@
   ],
   "counts": {
     "total": 14,
-    "live": 4,
-    "upcoming": 5,
-    "closed": 5,
+    "live": 0,
+    "upcoming": 4,
+    "closed": 10,
     "listed": 0
   },
   "ipos": [
@@ -273,7 +273,7 @@
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"
       ],
-      "group": "live"
+      "group": "closed"
     },
     {
       "id": "krishna-buildspace-limited",
@@ -315,7 +315,7 @@
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"
       ],
-      "group": "live"
+      "group": "closed"
     },
     {
       "id": "sagar-defence-engineering-limited",
@@ -357,7 +357,7 @@
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"
       ],
-      "group": "live"
+      "group": "closed"
     },
     {
       "id": "maharaja-polyfab",
@@ -399,7 +399,45 @@
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"
       ],
-      "group": "live"
+      "group": "closed"
+    },
+    {
+      "id": "utazzo-services",
+      "key": "utazzoservices",
+      "name": "Utazzo Services",
+      "type": "SME",
+      "symbol": "UTAZZO",
+      "exchange": "BSE",
+      "priceLower": 63,
+      "priceUpper": 63,
+      "lotSize": 2000,
+      "minLots": 2,
+      "issueSizeCr": 17.49,
+      "issueSizeLabel": "₹17.49 Cr",
+      "subscription": null,
+      "openDate": "2026-12-24",
+      "closeDate": "2026-12-24",
+      "listingDate": "2027-01-04",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "single source",
+      "gmpSources": [
+        {
+          "source": "ipomaster.net",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": 252000,
+      "retailLots": 2,
+      "retailLotSize": 2000,
+      "retailBasis": "source",
+      "estListing": 63,
+      "sourceUrls": [
+        "https://www.alphave.in/ipo",
+        "https://ipomaster.net/"
+      ],
+      "group": "closed"
     },
     {
       "id": "conceptia-technologies-limited",
@@ -486,86 +524,6 @@
       "group": "upcoming"
     },
     {
-      "id": "oswal-cables-limited",
-      "key": "oswalcables",
-      "name": "Oswal Cables Limited",
-      "type": "Mainboard",
-      "symbol": "OSWALCABLE",
-      "exchange": "BSE & NSE",
-      "priceLower": 100,
-      "priceUpper": 106,
-      "lotSize": 141,
-      "minLots": 1,
-      "issueSizeCr": 453,
-      "issueSizeLabel": "₹453 Cr",
-      "subscription": null,
-      "openDate": "2026-12-28",
-      "closeDate": "2026-12-30",
-      "listingDate": "2027-01-04",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "median",
-      "gmpSources": [
-        {
-          "source": "alphave.in",
-          "gmp": 0
-        },
-        {
-          "source": "ipomaster.net",
-          "gmp": 0
-        }
-      ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": 14946,
-      "retailLots": 1,
-      "retailLotSize": 141,
-      "retailBasis": "source",
-      "estListing": 106,
-      "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
-      ],
-      "group": "upcoming"
-    },
-    {
-      "id": "utazzo-services",
-      "key": "utazzoservices",
-      "name": "Utazzo Services",
-      "type": "SME",
-      "symbol": "UTAZZO",
-      "exchange": "BSE",
-      "priceLower": 63,
-      "priceUpper": 63,
-      "lotSize": 2000,
-      "minLots": 2,
-      "issueSizeCr": 17.49,
-      "issueSizeLabel": "₹17.49 Cr",
-      "subscription": null,
-      "openDate": "2026-12-28",
-      "closeDate": "2026-12-30",
-      "listingDate": "2027-01-04",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "single source",
-      "gmpSources": [
-        {
-          "source": "ipomaster.net",
-          "gmp": 0
-        }
-      ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": 252000,
-      "retailLots": 2,
-      "retailLotSize": 2000,
-      "retailBasis": "source",
-      "estListing": 63,
-      "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://ipomaster.net/"
-      ],
-      "group": "upcoming"
-    },
-    {
       "id": "shriram-food-industry-limited",
       "key": "shriramfoodindustry",
       "name": "Shriram Food Industry Limited",
@@ -601,6 +559,48 @@
       "retailLotSize": 260,
       "retailBasis": "source",
       "estListing": 57,
+      "sourceUrls": [
+        "https://www.alphave.in/ipo",
+        "https://ipomaster.net/"
+      ],
+      "group": "upcoming"
+    },
+    {
+      "id": "oswal-cables-limited",
+      "key": "oswalcables",
+      "name": "Oswal Cables Limited",
+      "type": "Mainboard",
+      "symbol": "OSWALCABLE",
+      "exchange": "BSE & NSE",
+      "priceLower": 100,
+      "priceUpper": 106,
+      "lotSize": 141,
+      "minLots": 1,
+      "issueSizeCr": 453,
+      "issueSizeLabel": "₹453 Cr",
+      "subscription": null,
+      "openDate": "2026-12-28",
+      "closeDate": "2026-12-30",
+      "listingDate": "2027-01-04",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "median",
+      "gmpSources": [
+        {
+          "source": "alphave.in",
+          "gmp": 0
+        },
+        {
+          "source": "ipomaster.net",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": 14946,
+      "retailLots": 1,
+      "retailLotSize": 141,
+      "retailBasis": "source",
+      "estListing": 106,
       "sourceUrls": [
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"
