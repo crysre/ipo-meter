@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-24T21:06:04.895Z",
-  "fetchedAtIst": "25 Dec 2026, 02:36 am",
+  "fetchedAt": "2026-12-24T21:52:56.181Z",
+  "fetchedAtIst": "25 Dec 2026, 03:22 am",
   "today": "2026-12-25",
   "refreshHours": 4,
   "sources": [
@@ -456,9 +456,9 @@
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 20,
-      "gmpPercent": 24.7,
-      "gmpMethod": "single source",
+      "gmp": 10,
+      "gmpPercent": 12.3,
+      "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
@@ -469,12 +469,12 @@
           "gmp": 0
         }
       ],
-      "gmpIgnoredZeros": 1,
+      "gmpIgnoredZeros": 0,
       "retailMin": 259200,
       "retailLots": 2,
       "retailLotSize": 1600,
       "retailBasis": "source",
-      "estListing": 101,
+      "estListing": 91,
       "sourceUrls": [
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/"

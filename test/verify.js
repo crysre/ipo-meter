@@ -15,7 +15,8 @@ if (!snapshot) {
   process.exit(1);
 }
 
-const today = todayIst();
+const today = todayIst(new Date(snapshot.fetchedAt));
+assert.strictEqual(snapshot.today, today, 'snapshot date must match fetch time in IST');
 const ipos = snapshot.ipos;
 let checks = 0;
 
@@ -64,23 +65,24 @@ ok('estimated listing price is upper band + GMP', () => {
 ok('retail minimum is upper band x lot size x lots when computed', () => {
   for (const ipo of ipos) {
     if (ipo.retailBasis !== 'computed') continue;
-    const expected = Math.round(ipo.priceUpper * ipo.retailLotSize * ipo.retailLots);
+    const expected = Math.round(ipo.priceUpper * 100) * ipo.retailLotSize * ipo.retailLots / 100;
     assert.strictEqual(ipo.retailMin, expected, `${ipo.name}: ${ipo.retailMin} != ${expected}`);
   }
 });
 
 ok('a source-stated retail minimum is consistent with the lot size', () => {
   for (const ipo of ipos) {
-    if (ipo.retailBasis !== 'source' || !ipo.retailLotSize) continue;
-    const shares = Math.round(ipo.retailMin / ipo.priceUpper);
-    assert.strictEqual(shares, ipo.retailLotSize * ipo.retailLots, `${ipo.name}: lot basis does not multiply out`);
+    if (ipo.retailBasis !== 'source') continue;
+    assert(ipo.retailLotSize > 0 && Number.isInteger(ipo.retailLotSize));
+    assert(ipo.retailLots > 0 && Number.isInteger(ipo.retailLots));
+    assert.strictEqual(ipo.retailMin, Math.round(ipo.priceUpper * 100) * ipo.retailLotSize * ipo.retailLots / 100, `${ipo.name}: lot basis does not multiply out`);
   }
 });
 
 ok('no lot size is guessed: missing means null', () => {
   for (const ipo of ipos) {
     if (ipo.lotSize === null) {
-      assert(ipo.retailMin === null || ipo.retailBasis === 'source', `${ipo.name}: retail minimum without a lot size`);
+      assert(ipo.retailMin === null, `${ipo.name}: retail minimum without a lot size`);
     }
   }
 });
@@ -96,6 +98,7 @@ ok('group counts add up', () => {
   ipos.forEach((ipo) => {
     counts[ipo.group] += 1;
   });
+  assert.strictEqual(snapshot.counts.total, ipos.length);
   assert.strictEqual(counts.live + counts.upcoming + counts.closed + counts.listed, ipos.length);
   for (const key of Object.keys(counts)) {
     assert.strictEqual(snapshot.counts[key], counts[key], `${key} count mismatch`);
@@ -122,9 +125,12 @@ ok('a closed IPO closed before today and has not listed', () => {
   }
 });
 
-ok('GMP is cross-checked against a second source where both reported', () => {
-  const crossChecked = ipos.filter((ipo) => ipo.gmpSources.length > 1);
-  assert(crossChecked.length >= 5, `only ${crossChecked.length} IPOs cross-checked`);
+ok('GMP readings come from successful sources', () => {
+  const successful = new Set(snapshot.sources.filter(s => s.ok && s.count > 0).map(s => s.name));
+  assert(successful.size > 0);
+  for (const ipo of ipos) {
+    for (const reading of ipo.gmpSources) assert(successful.has(reading.source), ipo.name);
+  }
 });
 
 ok('each source appears once per IPO', () => {
@@ -137,9 +143,11 @@ ok('each source appears once per IPO', () => {
 ok('the stored GMP is the median of the reported readings', () => {
   for (const ipo of ipos) {
     const values = ipo.gmpSources.map((s) => s.gmp).filter((v) => typeof v === 'number');
-    if (!values.length) continue;
-    const positive = values.filter((v) => v > 0);
-    const usable = (positive.length ? positive : values).sort((a, b) => a - b);
+    if (!values.length) {
+      assert.strictEqual(ipo.gmp, null);
+      continue;
+    }
+    const usable = values.sort((a, b) => a - b);
     const mid = Math.floor(usable.length / 2);
     const expected = usable.length % 2 ? usable[mid] : (usable[mid - 1] + usable[mid]) / 2;
     assert.strictEqual(ipo.gmp, Math.round(expected * 100) / 100, `${ipo.name}: GMP ${ipo.gmp} != median ${expected}`);

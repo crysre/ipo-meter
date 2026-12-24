@@ -1,9 +1,14 @@
 name: Refresh IPO snapshot
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/ipos.json'
+      - 'public/data/ipos.json'
   schedule:
-    # Every 4 hours, on the hour (UTC).
-    - cron: "0 */4 * * *"
+    # Every 4 hours, away from the top of the hour (UTC).
+    - cron: "17 */4 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -16,17 +21,24 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
+
+      - name: Run regression tests
+        run: npm test
 
       - name: Fetch sources and rebuild the snapshot
         run: node scripts/refresh.js
 
       - name: Check the snapshot
-        run: node test/verify.js
+        run: |
+          node test/verify.js
+          cmp data/ipos.json public/data/ipos.json
 
       - name: Commit the new snapshot
         run: |
@@ -37,5 +49,8 @@ jobs:
             echo "Snapshot unchanged"
           else
             git commit -m "chore: refresh IPO snapshot"
-            git push
+            git pull --rebase origin main
+            node test/verify.js
+            cmp data/ipos.json public/data/ipos.json
+            git push origin HEAD:main
           fi

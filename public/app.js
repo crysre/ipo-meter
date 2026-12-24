@@ -69,12 +69,6 @@
     return parseInt(parts[2], 10) + ' ' + month;
   }
 
-  function rupees(amount, formatter) {
-    if (amount === null || amount === undefined || !isFinite(amount)) return 'Not available';
-    var fmt = formatter || inr0;
-    return (amount < 0 ? '-₹' : '₹') + fmt.format(Math.abs(amount));
-  }
-
   /* Whole rupees when the amount is whole, paise when it is not. */
   function money(amount) {
     if (amount === null || amount === undefined || !isFinite(amount)) return 'Not available';
@@ -230,12 +224,18 @@
     if (ipo.retailMin === null || ipo.retailMin === undefined) {
       retail = '<span class="retail-label">Retail min</span> <b>Not available</b>';
     } else {
-      retail = '<span class="retail-label">Retail min</span> <b>' + rupees(ipo.retailMin, inr0) + '</b>';
+      retail = '<span class="retail-label">Retail min</span> <b>' + money(ipo.retailMin) + '</b>';
       if (ipo.retailLots && ipo.retailLotSize) {
         retail += '<span>' + '·' + '</span><span>' + esc(ipo.retailLots) + (ipo.retailLots === 1 ? ' lot' : ' lots') +
           ' × ' + inr0.format(ipo.retailLotSize) + ' shares</span>';
       }
     }
+
+    var readings = ipo.gmpSources || [];
+    var disagreement = readings.some(function (r) { return r.gmp !== ipo.gmp; });
+    var breakdown = disagreement ? '<p class="est">GMP median · ' + readings.map(function (r) {
+      return esc(r.source) + ' ' + money(r.gmp);
+    }).join(' · ') + '</p>' : '';
 
     var details = [
       ['Price band', priceBand(ipo)],
@@ -263,7 +263,7 @@
         '</div>' +
       '</div>' +
       '<div class="gmp-bar" role="presentation">' + bar + '</div>' +
-      '<p class="est">' + est + '</p>' +
+      '<p class="est">' + est + '</p>' + breakdown +
       '<div class="retail">' + retail + '</div>' +
       '<div class="details">' + details + '</div>' +
     '</article>';
@@ -307,7 +307,11 @@
       return;
     }
     var when = s.fetchedAtIst || s.fetchedAt;
-    el.updated.textContent = 'Last updated ' + when + ' IST · refreshed every ' + REFRESH_HOURS + ' hours';
+    var hours = s.refreshHours || REFRESH_HOURS;
+    var stale = Date.now() - Date.parse(s.fetchedAt) > hours * 3600000;
+    var partial = (s.sources || []).some(function (source) { return !source.ok; });
+    el.updated.textContent = 'Last updated ' + when + ' IST · scheduled every ' + hours + ' hours' +
+      (stale ? ' · Update overdue' : '') + (partial ? ' · Partial source coverage' : '');
   }
 
   function toast(message) {
@@ -333,7 +337,7 @@
     var urls = ['api/ipos', 'data/ipos.json'];
     for (var i = 0; i < urls.length; i += 1) {
       try {
-        var res = await fetch(urls[i], { headers: { accept: 'application/json' } });
+        var res = await fetch(urls[i], { cache: 'no-store', headers: { accept: 'application/json' } });
         if (!res.ok) continue;
         var json = await res.json();
         if (setSnapshot(json)) return true;
@@ -341,6 +345,7 @@
         /* try the next source */
       }
     }
+    if (state.snapshot) return false;
     el.list.setAttribute('aria-busy', 'false');
     el.empty.hidden = false;
     el.empty.textContent = 'Could not load IPO data. Tap Refresh to try again.';
@@ -355,6 +360,12 @@
     el.refresh.setAttribute('aria-busy', 'true');
     el.refresh.textContent = 'Refreshing…';
     try {
+      if (!state.snapshot || state.snapshot.canRefresh !== true) {
+        var previous = state.snapshot && state.snapshot.fetchedAt;
+        if (!(await loadSnapshot())) throw new Error('Snapshot unavailable');
+        if (!silent) toast(previous === state.snapshot.fetchedAt ? 'No newer snapshot available.' : 'Updated');
+        return;
+      }
       var res = await fetch('api/refresh', { method: 'POST', headers: { accept: 'application/json' } });
       var json = await res.json().catch(function () { return null; });
       if (!res.ok || !json || !json.ok) {
@@ -380,7 +391,7 @@
     var s = state.snapshot;
     if (!s || !s.fetchedAt) return;
     var age = Date.now() - Date.parse(s.fetchedAt);
-    if (isFinite(age) && age > REFRESH_HOURS * 60 * 60 * 1000) {
+    if (isFinite(age) && age > (s.refreshHours || REFRESH_HOURS) * 60 * 60 * 1000) {
       doRefresh({ silent: true });
     }
   }
@@ -459,4 +470,11 @@
   el.sort.value = state.sort;
   paintThemeButton();
   loadSnapshot().then(refreshIfStale);
+  setInterval(function () {
+    if (!document.hidden && !state.busy) {
+      renderFooter();
+      if (state.snapshot) render();
+      refreshIfStale();
+    }
+  }, 15 * 60 * 1000);
 })();

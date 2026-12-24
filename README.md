@@ -25,6 +25,7 @@ npm start            # http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm run refresh` | One fetch + merge + write, then exit. Used by cron and CI. |
+| `npm test` | Offline regression tests for parsers, calculations and refresh failures. |
 | `npm run verify` | Data checks: the maths, the grouping rules, "never invent a value". |
 | `PORT=8080 npm start` | Serve on another port. |
 
@@ -47,7 +48,7 @@ The page also renders from a static JSON file, so it can live on Netlify, Vercel
 1. Publish the `public/` folder as the site root.
 2. Keep the refresh on a schedule with `.github/workflows/refresh.yml` (included): it runs `node scripts/refresh.js` every 4 hours, checks the result, and commits `data/ipos.json` plus its mirror at `public/data/ipos.json`. The static host redeploys on the commit.
 
-The page tries `api/ipos` first and falls back to `data/ipos.json`, so the same folder works either way. Without a server, the Refresh button says it could not refresh and the last committed snapshot stays on screen.
+The page tries `api/ipos` first and falls back to `data/ipos.json`, so the same folder works either way. On Vercel and static hosts, Refresh checks for a newly published snapshot. GitHub Actions runs on code pushes and at minute 17 every four hours UTC. Scheduled runs can be delayed.
 
 ### Option C - VPS with systemd and cron
 
@@ -89,7 +90,7 @@ Merge rules, in order of precedence:
 - Dates, lot basis and listing date come from alphave.in, the only source publishing a listing date.
 - Exchange comes from ipomaster.net, the only source publishing it.
 - Issue size: the exact crore figure wins over a rounded one (`₹3,409.50 Cr` over `₹3.59K Cr`).
-- GMP: the **median** of the sources that reported one, so a single outlier cannot set the number. When one source reports ₹0 and another reports a premium, the ₹0 is read as "this source has no premium for this issue" rather than a vote for zero. Each source's own reading stays in `gmpSources` on the IPO.
+- GMP uses the median of all numeric readings, including discounts and explicit zeros. Missing readings are excluded. The chart shows individual values when sources disagree.
 
 Nothing is invented. A field neither source published is stored as `null` and shown as "Not available": NDR InvIT Trust, for example, has no published lot size, so it has no retail minimum.
 
@@ -104,7 +105,7 @@ Nothing is invented. A field neither source published is stored as `null` and sh
 
 - A source that fails is recorded in `snapshot.sources` with its error; the other source still updates the chart.
 - If no source returns anything usable, the refresh is rejected and the previous snapshot is left untouched, so the page never goes empty. `data/ipos.prev.json` keeps the last good copy.
-- The page refreshes itself on open when the snapshot is older than 4 hours, in the background, without clearing what is on screen.
+- The page checks for stale data on open and every 15 minutes while visible. It flags overdue data and source failures.
 - Refreshing never resets the selected tab.
 
 ## Files

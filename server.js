@@ -7,6 +7,7 @@ const store = require('./lib/store');
 const { refresh } = require('./lib/refresh');
 const { startScheduler } = require('./lib/scheduler');
 
+const canRefresh = !process.env.VERCEL;
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
@@ -54,7 +55,7 @@ function snapshotOrEmpty(res) {
     return;
   }
   const age = store.ageMs(snapshot);
-  sendJson(res, 200, { ...snapshot, stale: age > store.MAX_AGE_MS, ageSeconds: Math.round(age / 1000) });
+  sendJson(res, 200, { ...snapshot, canRefresh, stale: age > store.MAX_AGE_MS, ageSeconds: Math.round(age / 1000) });
 }
 
 async function handle(req, res) {
@@ -66,6 +67,7 @@ async function handle(req, res) {
   }
 
   if (pathname === '/api/refresh') {
+    if (!canRefresh) return sendJson(res, 405, { ok: false, error: 'Snapshots are published by GitHub Actions' });
     if (req.method !== 'POST') {
       res.writeHead(405, { allow: 'POST', 'content-type': 'text/plain; charset=utf-8' });
       res.end('Method not allowed');
@@ -137,7 +139,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`IPO Chart running on http://localhost:${PORT}`);
   console.log(`Snapshot: ${store.SNAPSHOT_PATH}`);
-  startScheduler();
+  if (canRefresh) startScheduler();
 });
 
 process.on('SIGTERM', () => {
