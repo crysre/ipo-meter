@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-26T05:59:09.876Z",
-  "fetchedAtIst": "26 Dec 2026, 11:29 am",
+  "fetchedAt": "2026-12-26T14:55:46.856Z",
+  "fetchedAtIst": "26 Dec 2026, 08:25 pm",
   "today": "2026-12-26",
   "refreshHours": 4,
   "sources": [
@@ -52,13 +52,13 @@
       "openDate": "2026-12-18",
       "closeDate": "2026-12-22",
       "listingDate": "2026-12-28",
-      "gmp": 267.75,
-      "gmpPercent": 49.7,
+      "gmp": 264.5,
+      "gmpPercent": 49.1,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 271
+          "gmp": 264.5
         },
         {
           "source": "ipomaster.net",
@@ -70,7 +70,7 @@
       "retailLots": 1,
       "retailLotSize": 27,
       "retailBasis": "source",
-      "estListing": 806.75,
+      "estListing": 803.5,
       "conflicts": [
         {
           "field": "subscription",
@@ -95,6 +95,64 @@
       "sourceUrls": [
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
+      ],
+      "group": "closed"
+    },
+    {
+      "id": "ndr-invit-trust",
+      "key": "ndrinvit",
+      "name": "NDR InvIT Trust",
+      "type": "Mainboard",
+      "symbol": "NDRINVIT",
+      "exchange": "NSE & BSE",
+      "priceLower": 144,
+      "priceUpper": 145,
+      "lotSize": null,
+      "minLots": 1,
+      "issueSizeCr": 750,
+      "issueSizeLabel": "₹750 Cr",
+      "subscription": 1.29,
+      "openDate": "2026-12-18",
+      "closeDate": "2026-12-22",
+      "listingDate": "2026-12-31",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "single source",
+      "gmpSources": [
+        {
+          "source": "alphave.in",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": null,
+      "retailLots": null,
+      "retailLotSize": null,
+      "retailBasis": "unavailable",
+      "estListing": 145,
+      "conflicts": [
+        {
+          "field": "issueSizeCr",
+          "method": "tie",
+          "choices": [
+            {
+              "value": 750,
+              "sources": [
+                "5paisa.com"
+              ]
+            },
+            {
+              "value": 755.21,
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://www.alphave.in/ipo",
         "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
@@ -169,64 +227,6 @@
       "group": "closed"
     },
     {
-      "id": "ndr-invit-trust",
-      "key": "ndrinvit",
-      "name": "NDR InvIT Trust",
-      "type": "Mainboard",
-      "symbol": "NDRINVIT",
-      "exchange": "NSE & BSE",
-      "priceLower": 144,
-      "priceUpper": 145,
-      "lotSize": null,
-      "minLots": 1,
-      "issueSizeCr": 750,
-      "issueSizeLabel": "₹750 Cr",
-      "subscription": 1.29,
-      "openDate": "2026-12-18",
-      "closeDate": "2026-12-22",
-      "listingDate": "2026-12-31",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "single source",
-      "gmpSources": [
-        {
-          "source": "alphave.in",
-          "gmp": 0
-        }
-      ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": null,
-      "retailLots": null,
-      "retailLotSize": null,
-      "retailBasis": "unavailable",
-      "estListing": 145,
-      "conflicts": [
-        {
-          "field": "issueSizeCr",
-          "method": "tie",
-          "choices": [
-            {
-              "value": 750,
-              "sources": [
-                "5paisa.com"
-              ]
-            },
-            {
-              "value": 755.21,
-              "sources": [
-                "alphave.in"
-              ]
-            }
-          ]
-        }
-      ],
-      "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://www.5paisa.com/ipo/initial-public-offerings"
-      ],
-      "group": "closed"
-    },
-    {
       "id": "eco-fuel-systems-limited",
       "key": "ecofuelsystems",
       "name": "Eco Fuel Systems (India) Limited",
@@ -243,13 +243,13 @@
       "openDate": "2026-12-21",
       "closeDate": "2026-12-23",
       "listingDate": "2026-12-29",
-      "gmp": 14,
-      "gmpPercent": 13,
+      "gmp": 11.5,
+      "gmpPercent": 10.6,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 17
+          "gmp": 12
         },
         {
           "source": "ipomaster.net",
@@ -261,7 +261,7 @@
       "retailLots": 2,
       "retailLotSize": 1200,
       "retailBasis": "source",
-      "estListing": 122,
+      "estListing": 119.5,
       "conflicts": [
         {
           "field": "subscription",
@@ -371,13 +371,13 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 10.5,
-      "gmpPercent": 7.4,
+      "gmp": 6,
+      "gmpPercent": 4.2,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 15
+          "gmp": 6
         },
         {
           "source": "ipomaster.net",
@@ -389,7 +389,7 @@
       "retailLots": 1,
       "retailLotSize": 105,
       "retailBasis": "source",
-      "estListing": 152.5,
+      "estListing": 148,
       "conflicts": [
         {
           "field": "issueSizeCr",
@@ -454,13 +454,13 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 6.75,
-      "gmpPercent": 5,
+      "gmp": 3.25,
+      "gmpPercent": 2.4,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 10
+          "gmp": 3
         },
         {
           "source": "ipomaster.net",
@@ -472,7 +472,7 @@
       "retailLots": 1,
       "retailLotSize": 110,
       "retailBasis": "source",
-      "estListing": 142.75,
+      "estListing": 139.25,
       "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
@@ -498,13 +498,13 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 1,
-      "gmpPercent": 1,
+      "gmp": 0.63,
+      "gmpPercent": 0.6,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 1
+          "gmp": 0.25
         },
         {
           "source": "ipomaster.net",
@@ -516,7 +516,7 @@
       "retailLots": 1,
       "retailLotSize": 153,
       "retailBasis": "source",
-      "estListing": 99,
+      "estListing": 98.63,
       "conflicts": [
         {
           "field": "subscription",
@@ -631,13 +631,13 @@
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 35,
-      "gmpPercent": 43.2,
+      "gmp": 50,
+      "gmpPercent": 61.7,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 20
+          "gmp": 50
         },
         {
           "source": "ipomaster.net",
@@ -649,7 +649,7 @@
       "retailLots": 2,
       "retailLotSize": 1600,
       "retailBasis": "source",
-      "estListing": 116,
+      "estListing": 131,
       "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
@@ -675,17 +675,17 @@
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 17,
-      "gmpPercent": 6.4,
+      "gmp": 16.25,
+      "gmpPercent": 6.1,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 18
+          "gmp": 14.5
         },
         {
           "source": "ipomaster.net",
-          "gmp": 16
+          "gmp": 18
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -693,7 +693,7 @@
       "retailLots": 1,
       "retailLotSize": 56,
       "retailBasis": "source",
-      "estListing": 282,
+      "estListing": 281.25,
       "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
@@ -719,13 +719,13 @@
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 3,
-      "gmpPercent": 2.8,
+      "gmp": 5.74,
+      "gmpPercent": 5.4,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 0
+          "gmp": 5.47
         },
         {
           "source": "ipomaster.net",
@@ -737,7 +737,7 @@
       "retailLots": 1,
       "retailLotSize": 141,
       "retailBasis": "source",
-      "estListing": 109,
+      "estListing": 111.74,
       "conflicts": [
         {
           "field": "issueSizeCr",
