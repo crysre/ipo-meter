@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-25T21:21:14.524Z",
-  "fetchedAtIst": "26 Dec 2026, 02:51 am",
+  "fetchedAt": "2026-12-26T05:59:09.876Z",
+  "fetchedAtIst": "26 Dec 2026, 11:29 am",
   "today": "2026-12-26",
   "refreshHours": 4,
   "sources": [
@@ -17,7 +17,7 @@
       "name": "ipomaster.net",
       "url": "https://ipomaster.net/",
       "ok": true,
-      "count": 13
+      "count": 12
     },
     {
       "id": "fivepaisa",
@@ -243,8 +243,8 @@
       "openDate": "2026-12-21",
       "closeDate": "2026-12-23",
       "listingDate": "2026-12-29",
-      "gmp": 14.5,
-      "gmpPercent": 13.4,
+      "gmp": 14,
+      "gmpPercent": 13,
       "gmpMethod": "median",
       "gmpSources": [
         {
@@ -253,7 +253,7 @@
         },
         {
           "source": "ipomaster.net",
-          "gmp": 12
+          "gmp": 11
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -261,7 +261,7 @@
       "retailLots": 2,
       "retailLotSize": 1200,
       "retailBasis": "source",
-      "estListing": 122.5,
+      "estListing": 122,
       "conflicts": [
         {
           "field": "subscription",
@@ -454,8 +454,8 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 6.5,
-      "gmpPercent": 4.8,
+      "gmp": 6.75,
+      "gmpPercent": 5,
       "gmpMethod": "median",
       "gmpSources": [
         {
@@ -464,7 +464,7 @@
         },
         {
           "source": "ipomaster.net",
-          "gmp": 3
+          "gmp": 3.5
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -472,7 +472,7 @@
       "retailLots": 1,
       "retailLotSize": 110,
       "retailBasis": "source",
-      "estListing": 142.5,
+      "estListing": 142.75,
       "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
@@ -498,8 +498,8 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 0.73,
-      "gmpPercent": 0.7,
+      "gmp": 1,
+      "gmpPercent": 1,
       "gmpMethod": "median",
       "gmpSources": [
         {
@@ -508,7 +508,7 @@
         },
         {
           "source": "ipomaster.net",
-          "gmp": 0.45
+          "gmp": 1
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -516,7 +516,7 @@
       "retailLots": 1,
       "retailLotSize": 153,
       "retailBasis": "source",
-      "estListing": 98.73,
+      "estListing": 99,
       "conflicts": [
         {
           "field": "subscription",
@@ -719,8 +719,8 @@
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 2.74,
-      "gmpPercent": 2.6,
+      "gmp": 3,
+      "gmpPercent": 2.8,
       "gmpMethod": "median",
       "gmpSources": [
         {
@@ -729,7 +729,7 @@
         },
         {
           "source": "ipomaster.net",
-          "gmp": 5.47
+          "gmp": 6
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -737,7 +737,7 @@
       "retailLots": 1,
       "retailLotSize": 141,
       "retailBasis": "source",
-      "estListing": 108.74,
+      "estListing": 109,
       "conflicts": [
         {
           "field": "issueSizeCr",
@@ -847,25 +847,20 @@
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "single source",
-      "gmpSources": [
-        {
-          "source": "ipomaster.net",
-          "gmp": 0
-        }
-      ],
+      "gmp": null,
+      "gmpPercent": null,
+      "gmpMethod": "none",
+      "gmpSources": [],
       "gmpIgnoredZeros": 0,
       "retailMin": 252000,
       "retailLots": 2,
       "retailLotSize": 2000,
       "retailBasis": "source",
-      "estListing": 63,
+      "estListing": null,
       "conflicts": [
         {
           "field": "dates",
-          "method": "majority",
+          "method": "tie",
           "choices": [
             {
               "value": [
@@ -873,8 +868,7 @@
                 "2026-12-30"
               ],
               "sources": [
-                "5paisa.com",
-                "ipomaster.net"
+                "5paisa.com"
               ]
             },
             {
@@ -891,7 +885,6 @@
       ],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
-        "https://ipomaster.net/",
         "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "upcoming"
