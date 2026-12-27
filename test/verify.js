@@ -9,6 +9,9 @@ const assert = require('assert');
 const store = require('../lib/store');
 const { validDate, parseCrores } = require('../lib/parse');
 const { groupOf, todayIst } = require('../lib/derive');
+const { fixed } = require('../lib/official');
+const nse = require('../lib/adapters/nse');
+const filings = require('../data/official-filings.json');
 
 const snapshot = store.readSnapshot();
 if (!snapshot) {
@@ -55,6 +58,63 @@ ok('issue size labels match the stored crore amounts', () => {
   }
 });
 
+function fieldValue(ipo, field) {
+  if (field === 'dates') return [ipo.openDate, ipo.closeDate];
+  if (field === 'priceBand') return [ipo.priceLower, ipo.priceUpper];
+  return ipo[field];
+}
+
+ok('verified terms have current or saved evidence for this IPO', () => {
+  for (const ipo of ipos) {
+    for (const [field, check] of Object.entries(ipo.checks)) {
+      const label = ipo.name + ' ' + field;
+      assert(['verified', 'cross-checked', 'unconfirmed'].includes(check.status), label);
+      assert(check.sources.length && new Set(check.sources).size === check.sources.length, label);
+      if (check.status === 'cross-checked') assert(check.sources.length >= 2, label);
+      if (check.status !== 'verified') {
+        assert(!check.proof, label);
+        continue;
+      }
+      const proof = check.proof;
+      assert(proof && check.sources[0] === proof.source && /^https:\/\//.test(proof.url), label);
+      assert.deepStrictEqual(fieldValue(ipo, field), proof.value, label);
+      if (field === 'subscription') {
+        assert.strictEqual(proof.source, 'NSE', label);
+        assert.strictEqual(proof.url, nse.page(ipo), label);
+        assert.strictEqual(proof.basis, 'consolidated', label);
+        assert.strictEqual(proof.checkedAt, snapshot.fetchedAt, label);
+        assert(proof.offered > 0 && Math.abs(proof.bids / proof.offered - proof.value) <= 0.0051, label);
+        assert(proof.asOf.slice(0, 10) >= ipo.openDate && proof.asOf.slice(0, 10) <= ipo.closeDate, label);
+        assert(Date.parse(proof.asOf) <= Date.parse(snapshot.fetchedAt), label);
+        continue;
+      }
+      assert(fixed[field]?.(proof.value), label);
+      if (proof.source === 'NSE') {
+        const record = snapshot.officialRecords.find(r => r.key === ipo.key);
+        assert(record && (!ipo.symbol || record.symbol === ipo.symbol), label);
+        assert.strictEqual(proof.url, nse.page(record), label);
+        assert(Date.parse(proof.checkedAt) <= Date.parse(snapshot.fetchedAt), label);
+        assert.deepStrictEqual(record.terms[field], proof, label);
+      } else {
+        const filing = filings.find(f => f.key === ipo.key && f.url === proof.url &&
+          f.source === proof.source && f.published === proof.published);
+        assert(filing && (!ipo.symbol || filing.symbol === ipo.symbol), label);
+        assert.deepStrictEqual(filing.fields[field], proof.value, label);
+      }
+    }
+    for (const field of ['dates', 'issueSizeCr', 'lotSize', 'listingDate', 'subscription', 'gmp']) {
+      if (fieldValue(ipo, field) != null) assert(ipo.checks[field], ipo.name + ' ' + field);
+    }
+    assert(!ipo.checks.gmp?.proof, ipo.name);
+    if (ipo.group === 'upcoming') assert.strictEqual(ipo.subscription, null, ipo.name);
+  }
+  for (const record of snapshot.officialRecords) {
+    for (const [field, proof] of Object.entries(record.terms)) {
+      assert(fixed[field]?.(proof.value) && proof.source === 'NSE', record.key);
+    }
+  }
+});
+
 ok('source conflicts show distinct voters and the selected value', () => {
   const sources = snapshot.sources.filter(s => s.ok).map(s => s.name);
   for (const ipo of ipos) {
@@ -62,13 +122,26 @@ ok('source conflicts show distinct voters and the selected value', () => {
       assert(choices.length > 1, ipo.name);
       const names = choices.flatMap(choice => choice.sources);
       assert.strictEqual(new Set(names).size, names.length, ipo.name);
-      assert(names.every(name => sources.includes(name)), ipo.name);
-      const votes = choices[0].sources.length;
-      assert(choices.every(c => c.sources.length > 0 && c.sources.length <= votes), ipo.name);
-      assert.strictEqual(method, votes * 2 > names.length ? 'majority' : 'tie', ipo.name);
-      const value = field === 'dates' ? [ipo.openDate, ipo.closeDate] :
-        field === 'priceBand' ? [ipo.priceLower, ipo.priceUpper] : ipo[field];
-      assert.deepStrictEqual(value, choices[0].value, ipo.name + ': ' + field);
+      const check = ipo.checks[field];
+      assert.deepStrictEqual(check.sources, choices[0].sources, ipo.name);
+      assert(names.every(name => sources.includes(name) || name === check.proof?.source), ipo.name);
+      assert(choices.every(c => c.sources.length > 0), ipo.name);
+      if (method === 'official') {
+        assert.strictEqual(check.status, 'verified', ipo.name);
+      } else if (method === 'secondary') {
+        assert.strictEqual(check.status, 'cross-checked', ipo.name);
+        assert.deepStrictEqual(choices[0].sources, ['5paisa.com', 'Moneycontrol'], ipo.name);
+        assert.deepStrictEqual(choices.map(c => c.sources.length), [2, 1, 1], ipo.name);
+      } else if (method === 'untimed') {
+        assert.strictEqual(field, 'subscription', ipo.name);
+        assert.strictEqual(check.status, 'unconfirmed', ipo.name);
+      } else {
+        const votes = choices[0].sources.length;
+        assert(choices.every(c => c.sources.length <= votes), ipo.name);
+        assert.strictEqual(method, votes * 2 > names.length ? 'majority' : 'tie', ipo.name);
+        assert.strictEqual(check.status, method === 'majority' ? 'cross-checked' : 'unconfirmed', ipo.name);
+      }
+      assert.deepStrictEqual(fieldValue(ipo, field), choices[0].value, ipo.name + ': ' + field);
     }
   }
 });

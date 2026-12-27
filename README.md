@@ -7,7 +7,7 @@ The chart never scrapes in the browser. A small Node service rebuilds a snapshot
 ```
 browser  ──GET /api/ipos──▶  server  ──▶  data/ipos.json
                                │
-                               └── every 4h: Alphave + IPO Master + 5paisa ──▶ merge ──▶ snapshot
+                               └── every 4h: four feeds ──▶ NSE and filings ──▶ merge ──▶ snapshot
 ```
 
 ## Run it locally
@@ -83,18 +83,29 @@ WantedBy=multi-user.target
 | [alphave.in/ipo](https://www.alphave.in/ipo) | Bidding dates, listing date, price band, lot basis, subscription, and one GMP reading per IPO |
 | [ipomaster.net](https://ipomaster.net/) | A second GMP reading, exchange, bidding dates, lot and price information, issue size and subscription |
 | [5paisa](https://www.5paisa.com/ipo/initial-public-offerings) | Bidding dates and issue size, plus listing date, price band, lot information and total subscription where available |
+| [Moneycontrol](https://www.moneycontrol.com/ipo/) | Upcoming and open terms, closed totals and listing information. Closed rows require a matching issue type and listing date from another feed. |
+| [NSE](https://www.nseindia.in/market-data/all-upcoming-issues-ipo) | Issue periods, price bands, lots, explicitly denominated issue amounts and timestamped consolidated bid totals for matching symbols |
+| [Reviewed filings](data/official-filings.json) | Official documents checked manually, including the Utazzo prospectus. Each entry links to the original document. |
 
 The adapters read public pages in parallel. 5paisa embeds issue records in its page data. The adapter reads the upcoming, open and awaiting-listing records as JSON and converts rupees to crores. It skips drafts and historical results. A retail subscription multiple cannot substitute for the total.
 
 ### Resolving disagreements
 
-- Match normalized company names and count each source once per IPO. For each field, use the majority of valid reports. Compare opening and closing dates as one pair, and lower and upper prices as one pair. Only consider a listing date after the selected closing date.
-- If reports tie, prefer 5paisa, then IPO Master, then Alphave. The card flags ties and shows alternatives. A single valid report can supply a missing field. Always check the issuer's documents before relying on a disputed figure.
+- **Verified** means the selected value has NSE or reviewed filing evidence. Official terms override feed votes. The NSE parser checks the symbol, issuer and issue period. When the issuer heading is absent it requires an exact period match. Issue size requires explicit rupee amounts for every component.
+- **Cross-checked** requires a majority of at least two comparable reports. In a 2–1–1 split, agreement between 5paisa and Moneycontrol also qualifies. The card identifies this rule and shows all alternatives. Neither feed can grant official verification.
+- **Unconfirmed** covers single reports, unresolved conflicts (including 2–2 splits) and untimed live subscriptions. Equal votes favour 5paisa, Moneycontrol, IPO Master and Alphave in that order. Each source gets one vote. Bidding windows and price ranges are indivisible pairs. Listing must follow closing.
+- For subscriptions, accept the consolidated NSE total only when bid and offered quantities support the reported ratio. Live updates must be within the last hour on the current IST date. Closing totals must be timestamped at or after 17:00 IST on the final day. Discard future, mismatched and retail-only figures. Untimed feed totals may corroborate each other only after closing.
 - Prefer full crore amounts over abbreviated values such as `₹3.59K Cr`. Compare issue sizes and total subscriptions to two decimal places. Compute derived figures after resolving prices and lot sizes.
-- A card's expandable source comparison corresponds to the API's `conflicts` array. Each entry includes a field, the selection method and the competing values with their sources. The first choice is the displayed value. Descriptive names and symbols retain Alphave's spelling when available.
+- Expand **Source checks** to see each field's status, evidence and competing reports. The API exposes `checks` by field and a `conflicts` array with the selected choice first.
 - GMP uses the median of all numeric readings, including discounts and explicit zeros. Missing readings are excluded. The chart shows individual values when sources disagree.
 
 Missing quotes and lot sizes remain `null` and display as "Not available".
+
+### Official updates and outages
+
+The snapshot's `officialRecords` keeps each verified NSE term and its last observation time across refreshes. A matching new exchange response can amend individual terms. Missing fields keep their previous evidence. A record needs a matching company key, compatible symbol and opening date within 30 days. Records expire 30 days after closing and cannot create listings. Subscription and GMP are always refreshed separately.
+
+For issuers outside the NSE feed, add a reviewed document to `data/official-filings.json` with the company key, symbol, source, HTTPS link, publication date, bidding window and any other verified terms. Use an additional dated entry for an amendment. Only the newest applicable evidence for each field is used. There is no automatic BSE or SEBI document crawler.
 
 ### Numbers the app computes itself
 
@@ -119,6 +130,9 @@ lib/parse.js                   HTML-to-text and number/date helpers
 lib/adapters/alphave.js        alphave.in adapter
 lib/adapters/ipomaster.js      ipomaster.net adapter
 lib/adapters/fivepaisa.js      5paisa public issue data
+lib/adapters/moneycontrol.js   Moneycontrol listing and subscription tables
+lib/adapters/nse.js            NSE issue terms and consolidated subscriptions
+lib/official.js                verified terms, filings and saved evidence
 lib/adapters/index.js          registered adapters
 lib/merge.js                   one record per company, median GMP, derived numbers
 lib/derive.js                  GMP %, retail minimum, estimated listing, grouping
@@ -148,6 +162,6 @@ Dockerfile, render.yaml        container and one-click host config
 
 ## Notes and limits
 
-- These are third-party public pages, not an API. A redesign on either site can break an adapter. The failure is contained (the other source still runs and the old snapshot keeps serving), and the fix belongs in the matching file in `lib/adapters/`.
+- The public pages and exchange feed can change format or become unavailable. The footer flags partial coverage. The other adapters can still refresh the snapshot.
 - GMP is an unofficial, unregulated grey-market quote. The page says so in the footer and gives no buy or sell view anywhere.
 - Subscription and GMP move during bidding hours. The chart shows what the sources said at the last refresh, and the footer states when that was.

@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const { parse } = require('../lib/adapters/fivepaisa');
 const { mergeAll } = require('../lib/merge');
 const { groupOf } = require('../lib/derive');
+const moneycontrol = require('../lib/adapters/moneycontrol');
 
 // Minimal public page payload split mid-record as it can be on the wire.
 function page(item) {
@@ -143,4 +144,53 @@ test('exact amounts beat shorthand, and subscription precision does not create f
 test('equivalent InvIT names do not duplicate a listing', () => {
   const rows = mergeAll([row('alphave', { name: 'Example InvIT Trust' }), row('fivepaisa', { name: 'Example Invit' })]);
   assert.equal(rows.length, 1);
+});
+
+function moneyPage(ipoData) {
+  return '<script id="__NEXT_DATA__" type="application/json">' +
+    JSON.stringify({ props: { pageProps: { ipoData } } }) + '</script>';
+}
+
+const closedEntry = { company_name: 'Example Limited', ipo_type: 'Mainline', listing_date: '2027-01-04',
+  total_subs: 9.44, retail: 10.62, issue_size: 187440000, lot_size: 1600 };
+const [moneyRow] = moneycontrol.parse(moneyPage({ closedIpo: [closedEntry] }));
+
+test('Moneycontrol reads only IPO tables and never infers a band, bid period or total from retail', () => {
+  assert.deepEqual(moneycontrol.parse('<script id="__NEXT_DATA__">invalid</script>'), []);
+  assert.equal(moneyRow.issueSizeCr, 18.74);
+  assert.equal(moneyRow.openDate, null);
+  assert.equal(moneyRow.priceUpper, null);
+  assert.equal(moneyRow.subscription, 9.44);
+  const upcoming = { ...closedEntry, open_date: '2026-12-28', close_date: '2026-12-30',
+    total_subs: null, from_issue_price: 100, to_issue_price: 106 };
+  const feeds = moneycontrol.parse(moneyPage({ listedIpo: [closedEntry], closedIpo: [null, { ...closedEntry, listing_date: null }],
+    open_Upcoming: [upcoming, { ...upcoming, close_date: '2026-12-01' }] }));
+  assert.equal(feeds.length, 1);
+  assert.equal(feeds[0].subscription, null);
+  assert.equal(feeds[0].priceUpper, 106);
+  assert.equal(feeds[0].closeDate, '2026-12-30');
+});
+
+test('a closed report without a matching type and listing date cannot vote or create an IPO', () => {
+  assert.deepEqual(mergeAll([moneyRow]), []);
+  for (const fields of [{ listingDate: '2027-01-05' }, { type: 'SME', listingDate: moneyRow.listingDate }]) {
+    const [ipo] = mergeAll([row('alphave', fields), moneyRow], new Map(), '2027-01-01');
+    assert.equal(ipo.subscription, null);
+    assert.equal(ipo.issueSizeCr, null);
+  }
+});
+
+test('5paisa and Moneycontrol corroborate a split report without disguising a 2-2 tie or feed loss', () => {
+  const reports = [row('fivepaisa', { listingDate: moneyRow.listingDate, subscription: 9.44 }),
+    row('ipomaster', { subscription: 10.17 }), row('alphave', { subscription: 9.425 })];
+  const read = rows => mergeAll(rows, new Map(), '2026-12-31')[0];
+  const agreed = read([...reports, moneyRow, moneyRow]);
+  assert.equal(agreed.subscription, 9.44);
+  assert.equal(agreed.checks.subscription.status, 'cross-checked');
+  assert.equal(agreed.conflicts[0].method, 'secondary');
+  assert.deepEqual(agreed.conflicts[0].choices.map(c => c.sources.length), [2, 1, 1]);
+  assert.equal(read(reports).checks.subscription.status, 'unconfirmed');
+  const split = read([reports[0], reports[1], { ...reports[2], subscription: 10.17 }, moneyRow]);
+  assert.equal(split.conflicts[0].method, 'tie');
+  assert.equal(split.checks.subscription.status, 'unconfirmed');
 });

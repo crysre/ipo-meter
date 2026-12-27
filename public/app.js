@@ -88,10 +88,10 @@
   function priceBand(ipo) {
     if (ipo.priceLower === null && ipo.priceUpper === null) return 'Not available';
     if (ipo.priceLower !== null && ipo.priceUpper !== null && ipo.priceLower !== ipo.priceUpper) {
-      return '₹' + inr0.format(ipo.priceLower) + ' – ₹' + inr0.format(ipo.priceUpper);
+      return money(ipo.priceLower) + ' – ' + money(ipo.priceUpper);
     }
     var single = ipo.priceUpper !== null ? ipo.priceUpper : ipo.priceLower;
-    return single === null ? 'Not available' : '₹' + inr0.format(single);
+    return single === null ? 'Not available' : money(single);
   }
 
   function subscriptionLabel(value) {
@@ -103,6 +103,7 @@
     dates: 'Bidding dates', issueSizeCr: 'Issue size', listingDate: 'Listing date',
     priceBand: 'Price band', priceUpper: 'Upper price', subscription: 'Subscription',
     type: 'IPO type', lotSize: 'Lot size', minLots: 'Minimum lots', retailMin: 'Retail minimum',
+    exchange: 'Exchange', gmp: 'GMP',
   };
 
   function sourceValue(field, value) {
@@ -118,19 +119,51 @@
     }
   }
 
-  function sourceComparison(conflicts) {
-    if (!conflicts || !conflicts.length) return '';
-    var tied = conflicts.some(function (item) { return item.method === 'tie'; });
-    var summary = tied ? 'No consensus' : 'Compare sources';
-    var labels = conflicts.map(function (item) { return fieldLabels[item.field]; });
-    return '<details class="comparison"><summary>' + summary + ' · ' + esc(labels.join(', ')) + '</summary>' +
-      conflicts.map(function (item) {
-        var note = item.method === 'tie' ? 'No majority. Verify with the issuer.' : 'Majority used';
-        return '<p><strong>' + esc(fieldLabels[item.field]) + '</strong> · ' + note + '</p>' +
-          item.choices.map(function (choice, index) {
-            return '<div>' + (index === 0 ? 'Shown · ' : '') + esc(sourceValue(item.field, choice.value)) +
-              ' · ' + esc(choice.sources.join(', ')) + '</div>';
-          }).join('');
+  var statuses = { verified: 'Verified', 'cross-checked': 'Cross-checked', unconfirmed: 'Unconfirmed' };
+
+  function badge(check) {
+    if (!check || !statuses[check.status]) return '';
+    return '<span class="confidence ' + esc(check.status) + '">' + esc(statuses[check.status]) + '</span>';
+  }
+
+  function proofLink(proof) {
+    var label = esc(proof.source);
+    if (/^https:\/\//.test(proof.url)) {
+      label = '<a href="' + esc(proof.url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+    }
+    if (proof.published) return label + ' · dated ' + esc(dateLabel(proof.published));
+    var when = new Date(proof.asOf || proof.checkedAt).toLocaleString('en-IN', {
+      timeZone: IST, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    });
+    return label + (proof.asOf ? ' · consolidated total as of ' : ' · checked ') + esc(when) + ' IST';
+  }
+
+  function sourceComparison(ipo) {
+    var checks = ipo.checks || {};
+    var conflicts = ipo.conflicts || [];
+    var disputed = conflicts.filter(function (item) { return item.method === 'tie' || item.method === 'untimed'; });
+    var labels = disputed.map(function (item) { return fieldLabels[item.field]; });
+    var summary = 'Source checks' + (labels.length ? ' · No consensus on ' + labels.join(', ').toLowerCase() : '');
+    var fields = Object.keys(checks);
+    if (!fields.length) fields = conflicts.map(function (item) { return item.field; });
+    if (!fields.length) return '';
+    return '<details class="comparison"><summary>' + esc(summary) + '</summary>' +
+      fields.map(function (field) {
+        var check = checks[field];
+        var item = conflicts.find(function (c) { return c.field === field; });
+        var html = '<p><strong>' + esc(fieldLabels[field]) + '</strong> ' + badge(check) + '</p>';
+        if (check && check.proof) html += '<div>' + proofLink(check.proof) + '</div>';
+        if (field === 'gmp') return html + '<div>' + esc(ipo.gmpMethod) + ' · ' + ipo.gmpSources.map(function (r) {
+          return esc(r.source) + ' ' + money(r.gmp);
+        }).join(' · ') + '</div>';
+        if (!item) return html + (check.proof ? '' : '<div>' + esc(check.sources.join(', ')) + '</div>');
+        var notes = { official: 'Official record used', majority: 'Majority used',
+          secondary: '5paisa and Moneycontrol agree. The other two sources differ.',
+          tie: 'No majority. Showing the highest-priority source.', untimed: 'Update times unavailable. Showing the highest-priority source.' };
+        return html + '<div>' + esc(notes[item.method]) + '</div>' + item.choices.map(function (choice, index) {
+          return '<div>' + (index === 0 ? 'Shown · ' : '') + esc(sourceValue(field, choice.value)) +
+            ' · ' + esc(choice.sources.join(', ')) + '</div>';
+        }).join('');
       }).join('') + '</details>';
   }
 
@@ -255,6 +288,8 @@
       ? 'Estimated listing <strong>Not available</strong>'
       : 'Estimated listing <strong>' + money(ipo.estListing) + '</strong>';
 
+    var unit = /\binvit\b/i.test(ipo.name) ? ' units' : ' shares';
+    var checks = ipo.checks || {};
     var retail;
     if (ipo.retailMin === null || ipo.retailMin === undefined) {
       retail = '<span class="retail-label">Retail min</span> <b>Not available</b>';
@@ -262,7 +297,7 @@
       retail = '<span class="retail-label">Retail min</span> <b>' + money(ipo.retailMin) + '</b>';
       if (ipo.retailLots && ipo.retailLotSize) {
         retail += '<span>' + '·' + '</span><span>' + esc(ipo.retailLots) + (ipo.retailLots === 1 ? ' lot' : ' lots') +
-          ' × ' + inr0.format(ipo.retailLotSize) + ' shares</span>';
+          ' × ' + inr0.format(ipo.retailLotSize) + unit + '</span>';
       }
     }
 
@@ -273,17 +308,17 @@
     }).join(' · ') + '</p>' : '';
 
     var details = [
-      ['Price band', priceBand(ipo)],
-      ['Lot size', ipo.lotSize ? inr0.format(ipo.lotSize) + ' shares' : 'Not available'],
-      ['Issue size', ipo.issueSizeLabel ? ipo.issueSizeLabel : 'Not available'],
-      ['Subscription', subscriptionLabel(ipo.subscription)],
-      ['Open', dateLabel(ipo.openDate)],
-      ['Close', dateLabel(ipo.closeDate)],
-      ['Listing', dateLabel(ipo.listingDate)],
-      ['Exchange', ipo.exchange ? ipo.exchange : 'Not available'],
+      ['Price band', priceBand(ipo), checks.priceBand || checks.priceUpper],
+      ['Lot size', ipo.lotSize ? inr0.format(ipo.lotSize) + unit : 'Not available', checks.lotSize],
+      ['Issue size', ipo.issueSizeLabel || 'Not available', checks.issueSizeCr],
+      ['Subscription', subscriptionLabel(ipo.subscription), checks.subscription],
+      ['Open', dateLabel(ipo.openDate), checks.dates],
+      ['Close', dateLabel(ipo.closeDate), checks.dates],
+      ['Listing', dateLabel(ipo.listingDate), checks.listingDate],
+      ['Exchange', ipo.exchange || 'Not available', checks.exchange],
     ].map(function (pair) {
       return '<div class="detail"><div class="detail-label">' + esc(pair[0]) + '</div>' +
-        '<div class="detail-value">' + esc(pair[1]) + '</div></div>';
+        '<div class="detail-value">' + esc(pair[1]) + '</div>' + badge(pair[2]) + '</div>';
     }).join('');
 
     return '<article class="card">' +
@@ -294,14 +329,14 @@
         '</div>' +
         '<div class="gmp">' +
           '<div class="' + pctClass + '">' + esc(pctText) + '</div>' +
-          '<div class="gmp-rs">' + esc(gmpText) + '</div>' +
+          '<div class="gmp-rs">' + esc(gmpText) + '</div>' + badge(checks.gmp) +
         '</div>' +
       '</div>' +
       '<div class="gmp-bar" role="presentation">' + bar + '</div>' +
       '<p class="est">' + est + '</p>' + breakdown +
       '<div class="retail">' + retail + '</div>' +
       '<div class="details">' + details + '</div>' +
-      sourceComparison(ipo.conflicts) +
+      sourceComparison(ipo) +
     '</article>';
   }
 
@@ -345,7 +380,7 @@
     var when = s.fetchedAtIst || s.fetchedAt;
     var hours = s.refreshHours || REFRESH_HOURS;
     var stale = Date.now() - Date.parse(s.fetchedAt) > hours * 3600000;
-    var partial = (s.sources || []).some(function (source) { return !source.ok; });
+    var partial = (s.sources || []).some(function (source) { return !source.ok || source.partial; });
     el.updated.textContent = 'Last updated ' + when + ' IST · scheduled every ' + hours + ' hours' +
       (stale ? ' · Update overdue' : '') + (partial ? ' · Partial source coverage' : '');
   }

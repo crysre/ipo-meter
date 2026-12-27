@@ -1,0 +1,14 @@
+[
+  {
+    "key": "utazzoservices",
+    "symbol": "UTAZZO",
+    "source": "Issuer prospectus",
+    "url": "https://ik.imagekit.io/utazzo/custom-pages/2026/12/dccb5089-2d04-4755-b038-1e3c742e323b-utazzo_prospectus_final.pdf#page=1",
+    "published": "2026-12-21",
+    "fields": {
+      "dates": ["2026-12-28", "2026-12-30"],
+      "priceBand": [63, 63],
+      "issueSizeCr": 17.49
+    }
+  }
+]
