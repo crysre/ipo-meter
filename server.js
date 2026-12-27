@@ -6,6 +6,7 @@ const path = require('path');
 const store = require('./lib/store');
 const { refresh } = require('./lib/refresh');
 const { startScheduler } = require('./lib/scheduler');
+const { latest, windowStart, INTERVAL } = require('./lib/publication');
 
 const canRefresh = !process.env.VERCEL;
 const PORT = Number(process.env.PORT || 3000);
@@ -48,14 +49,21 @@ function sendFile(res, filePath, cacheControl) {
   });
 }
 
-function snapshotOrEmpty(res) {
-  const snapshot = store.readSnapshot();
+async function currentSnapshot() {
+  const disk = store.readSnapshot();
+  if (canRefresh) return { snapshot: disk, origin: 'local' };
+  const snapshot = await latest(disk);
+  return { snapshot, origin: snapshot === disk ? 'github' : 'vercel' };
+}
+
+async function snapshotOrEmpty(res) {
+  const { snapshot, origin } = await currentSnapshot();
   if (!snapshot) {
     sendJson(res, 503, { error: 'No snapshot yet. Run `npm run refresh` or POST /api/refresh.' });
     return;
   }
   const age = store.ageMs(snapshot);
-  sendJson(res, 200, { ...snapshot, canRefresh, stale: age > store.MAX_AGE_MS, ageSeconds: Math.round(age / 1000) });
+  sendJson(res, 200, { ...snapshot, canRefresh, origin, stale: age > store.MAX_AGE_MS, ageSeconds: Math.round(age / 1000) });
 }
 
 async function handle(req, res) {
@@ -67,7 +75,7 @@ async function handle(req, res) {
   }
 
   if (pathname === '/api/refresh') {
-    if (!canRefresh) return sendJson(res, 405, { ok: false, error: 'Snapshots are published by GitHub Actions' });
+    if (!canRefresh) return sendJson(res, 405, { ok: false, error: 'Only scheduled jobs publish snapshots' });
     if (req.method !== 'POST') {
       res.writeHead(405, { allow: 'POST', 'content-type': 'text/plain; charset=utf-8' });
       res.end('Method not allowed');
@@ -95,9 +103,11 @@ async function handle(req, res) {
   }
 
   if (pathname === '/api/health' && req.method === 'GET') {
-    const snapshot = store.readSnapshot();
+    const { snapshot, origin } = await currentSnapshot();
     return sendJson(res, 200, {
-      ok: true,
+      ok: Boolean(snapshot) && !store.isStale(snapshot),
+      origin,
+      ...(!canRefresh && { nextScheduledAt: new Date(windowStart(Date.now()) + INTERVAL).toISOString() }),
       hasSnapshot: Boolean(snapshot),
       fetchedAt: snapshot ? snapshot.fetchedAt : null,
       stale: snapshot ? store.isStale(snapshot) : true,
@@ -114,6 +124,10 @@ async function handle(req, res) {
   // The stored snapshot is also served as a plain file so a static host can
   // render the chart without any server-side code.
   if (pathname === '/data/ipos.json') {
+    if (!canRefresh) {
+      const { snapshot } = await currentSnapshot();
+      if (snapshot) return sendJson(res, 200, snapshot);
+    }
     return sendFile(res, store.SNAPSHOT_PATH, 'no-store');
   }
 

@@ -208,7 +208,8 @@ test('the card renders field labels, competing reports and escaped evidence in a
   };
   const tab = { getAttribute: () => 'closed', querySelector: () => null,
     setAttribute() {}, addEventListener: (_, fn) => { tab.click = fn; } };
-  const document = { getElementById: element, documentElement: element('root'), querySelectorAll: () => [tab] };
+  const document = { getElementById: element, documentElement: element('root'), querySelectorAll: () => [tab],
+    addEventListener() {} };
   const context = {
     window: {}, document, setInterval() {},
     Date: class extends Date { constructor(...args) { super(...(args.length ? args : [now.getTime()])); } static now() { return now.getTime(); } },

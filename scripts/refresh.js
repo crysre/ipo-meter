@@ -8,11 +8,22 @@
  */
 const store = require('../lib/store');
 const { refresh } = require('../lib/refresh');
+const { backup } = require('../lib/publication');
 
 (async () => {
   const started = Date.now();
   try {
-    const snapshot = await refresh();
+    let snapshot;
+    if (process.argv.includes('--backup')) {
+      const result = await backup({ previous: store.readSnapshot() });
+      console.log('[backup]', result.action, result.reason || '');
+      if (result.action === 'skip') return;
+      if (result.action === 'mirror') {
+        snapshot = result.snapshot;
+        store.writeSnapshot(snapshot);
+      }
+    }
+    if (!snapshot) snapshot = await refresh();
     const failed = snapshot.sources.filter((s) => !s.ok);
     console.log(`[refresh] ${snapshot.ipos.length} IPOs in ${Date.now() - started}ms`);
     console.log(`[refresh] live ${snapshot.counts.live} · upcoming ${snapshot.counts.upcoming} · closed ${snapshot.counts.closed}`);

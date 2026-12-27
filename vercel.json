@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/scheduled-refresh.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }],
+      "maxDuration": 180,
+      "includeFiles": "data/*.json"
+    }
+  },
+  "schedules": {
+    "ipo-refresh": {
+      "schedule": "0,20,40 */4 * * *",
+      "timezone": "UTC",
+      "function": "api/scheduled-refresh"
+    }
+  }
+}

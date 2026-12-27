@@ -5,13 +5,17 @@
   "description": "Unified Indian IPO GMP chart - mainboard and SME, with a server-side snapshot refreshed every 4 hours",
   "main": "server.js",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
     "start": "node server.js",
     "refresh": "node scripts/refresh.js",
-    "test": "node --test test/regression.test.js test/reconciliation.test.js test/official.test.js",
+    "test": "node --test test/regression.test.js test/reconciliation.test.js test/official.test.js test/schedule.test.js",
     "verify": "node test/verify.js"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/functions": "4.0.8",
+    "@vercel/schedules": "0.1.0"
+  }
 }

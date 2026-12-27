@@ -398,6 +398,7 @@
 
   function setSnapshot(snapshot) {
     if (!snapshot || !Array.isArray(snapshot.ipos) || !snapshot.ipos.length) return false;
+    if (state.snapshot && Date.parse(snapshot.fetchedAt) <= Date.parse(state.snapshot.fetchedAt)) return true;
     state.snapshot = snapshot;
     renderFooter();
     render();
@@ -461,8 +462,11 @@
   function refreshIfStale() {
     var s = state.snapshot;
     if (!s || !s.fetchedAt) return;
-    var age = Date.now() - Date.parse(s.fetchedAt);
-    if (isFinite(age) && age > (s.refreshHours || REFRESH_HOURS) * 60 * 60 * 1000) {
+    var now = Date.now();
+    var fetched = Date.parse(s.fetchedAt);
+    var interval = (s.refreshHours || REFRESH_HOURS) * 3600000;
+    var awaitingPublication = s.origin && s.origin !== 'local' && fetched < Math.floor(now / interval) * interval;
+    if (awaitingPublication || now - fetched >= interval) {
       doRefresh({ silent: true });
     }
   }
@@ -541,11 +545,17 @@
   el.sort.value = state.sort;
   paintThemeButton();
   loadSnapshot().then(refreshIfStale);
-  setInterval(function () {
+  var renderedDay = todayIst();
+  function checkForUpdates() {
     if (!document.hidden && !state.busy) {
       renderFooter();
-      if (state.snapshot) render();
+      if (state.snapshot && renderedDay !== todayIst()) {
+        renderedDay = todayIst();
+        render();
+      }
       refreshIfStale();
     }
-  }, 15 * 60 * 1000);
+  }
+  document.addEventListener('visibilitychange', checkForUpdates);
+  setInterval(checkForUpdates, 2 * 60 * 1000);
 })();

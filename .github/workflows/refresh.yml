@@ -7,8 +7,9 @@ on:
       - 'data/ipos.json'
       - 'public/data/ipos.json'
   schedule:
-    # Every 4 hours, away from the top of the hour (UTC).
-    - cron: "17 */4 * * *"
+    # Hourly recovery check. Only the first successful check in a four-hour
+    # UTC window publishes data. Delayed jobs check the latest main branch.
+    - cron: "43 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -18,21 +19,31 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
 
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
       - name: Run regression tests
         run: npm test
 
+      - name: Back up this window or recover a missed refresh
+        if: github.event_name == 'schedule'
+        run: node scripts/refresh.js --backup
+
       - name: Fetch sources and rebuild the snapshot
+        if: github.event_name != 'schedule'
         run: node scripts/refresh.js
 
       - name: Check the snapshot

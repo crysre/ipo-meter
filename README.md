@@ -12,10 +12,11 @@ browser  ──GET /api/ipos──▶  server  ──▶  data/ipos.json
 
 ## Run it locally
 
-Needs Node 18 or newer. There are no dependencies to install.
+Use Node 22 or newer. The Vercel publisher uses the official Schedules and Functions packages.
 
 ```bash
 cd ipo-gmp-chart
+npm ci
 npm run refresh      # build a fresh snapshot from the sources (needs internet)
 npm start            # http://localhost:3000
 ```
@@ -41,14 +42,15 @@ Any host that runs `node server.js` works. Nothing to build.
 
 The in-process scheduler covers the 4-hourly refresh on any always-on host. If the host sleeps (free tiers do), add an external ping or use Option B for the refresh.
 
-### Option B - static hosting plus a scheduled job
+### Option B - Vercel and GitHub Actions (production)
 
-The page also renders from a static JSON file, so it can live on Netlify, Vercel, Cloudflare Pages or GitHub Pages with no server at all:
+1. [Vercel Schedules](https://vercel.com/docs/schedules) invokes a private function at 00:00, 04:00, 08:00, 12:00, 16:00 and 20:00 UTC. These windows start at 01:30, 05:30, 09:30, 13:30, 17:30 and 21:30 IST. Vercel can start jobs within a [15-minute window on Hobby](https://vercel.com/docs/schedules/limits). Allow additional time to fetch and check data.
+2. At minutes 20 and 40 the same job checks for a missed update. A snapshot already fetched in that four-hour window makes the check a no-op. Runs use fixed UTC boundaries so a late start cannot delay the next scheduled window.
+3. The function runs the same checks as `npm run verify` before writing to [Runtime Cache](https://vercel.com/docs/runtime-cache). Keep the API and publisher in the same function region. The API uses the newer valid copy from the cache or the deployed Git snapshot. A cache miss or eviction falls back to Git.
+4. GitHub Actions requests a backup check at minute 43 of every hour. If Git already has this window, it skips the update. Otherwise it verifies and commits the current Vercel snapshot or rebuilds directly from the feeds if necessary. Code pushes and manual runs always rebuild. The data commit deploys to Vercel without triggering another Actions run.
+5. Check `/api/health` for the served timestamp, origin, freshness and next nominal window. The page checks for a due update every two minutes while visible and when returning to the tab. Refresh also checks immediately. The public endpoint never starts a production scrape.
 
-1. Publish the `public/` folder as the site root.
-2. Keep the refresh on a schedule with `.github/workflows/refresh.yml` (included): it runs `node scripts/refresh.js` every 4 hours, checks the result, and commits `data/ipos.json` plus its mirror at `public/data/ipos.json`. The static host redeploys on the commit.
-
-The page tries `api/ipos` first and falls back to `data/ipos.json`, so the same folder works either way. On Vercel and static hosts, Refresh checks for a newly published snapshot. GitHub Actions runs on code pushes and at minute 17 every four hours UTC. Scheduled runs can be delayed.
+The browser tries `api/ipos` first and falls back to `data/ipos.json` for static hosting. For a different project, change the production URL used by `backup` in `lib/publication.js` or run the normal `node scripts/refresh.js` directly in Actions.
 
 ### Option C - VPS with systemd and cron
 
@@ -118,7 +120,7 @@ For issuers outside the NSE feed, add a reviewed document to `data/official-fili
 
 - The snapshot records any source failure in `sources`. The remaining sources can still update the chart.
 - If no source returns anything usable, the refresh is rejected and the previous snapshot is left untouched, so the page never goes empty. `data/ipos.prev.json` keeps the last good copy.
-- The page checks for stale data on open and every 15 minutes while visible. It flags overdue data and source failures.
+- The page flags overdue data and source failures. When both publishers fail, the previous snapshot keeps its real timestamp.
 - Refreshing never resets the selected tab.
 
 ## Files
@@ -137,6 +139,10 @@ lib/adapters/index.js          registered adapters
 lib/merge.js                   one record per company, median GMP, derived numbers
 lib/derive.js                  GMP %, retail minimum, estimated listing, grouping
 lib/refresh.js                 the pipeline: fetch, merge, derive, write
+lib/publication.js             scheduled publication, cache lookup and Git backup
+lib/validate.js                checks shared by both publishers and the verification CLI
+api/scheduled-refresh.js       private Vercel schedule handler
+vercel.json                    schedule and private trigger settings
 lib/store.js                   snapshot read/write, atomic replace, staleness
 lib/scheduler.js               4-hourly background refresh
 scripts/refresh.js             one-shot refresh for cron and CI
@@ -148,7 +154,7 @@ public/data/ipos.json          mirror of the snapshot for static hosting
 data/ipos.json                 the snapshot
 data/ipos.prev.json            previous good snapshot (written from the second refresh on)
 Dockerfile, render.yaml        container and one-click host config
-.github/workflows/refresh.yml  scheduled refresh for a static deploy
+.github/workflows/refresh.yml  backup, recovery, code push and manual refresh
 ```
 
 ## Endpoints
