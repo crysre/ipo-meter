@@ -32,6 +32,8 @@ function setup() {
 }
 
 test('private Vercel schedule has six UTC windows and two recovery attempts in each', async () => {
+  assert.equal(config.framework, null);
+  assert.equal(config.outputDirectory, 'public');
   const schedule = config.schedules['ipo-refresh'];
   assert.equal(schedule.schedule, '0,20,40 */4 * * *');
   assert.equal(schedule.timezone, 'UTC');
@@ -40,6 +42,21 @@ test('private Vercel schedule has six UTC windows and two recovery attempts in e
   assert.equal(handler.experimentalTriggers[0].type, 'schedule/v1beta');
   const { POST } = require('../' + schedule.function);
   assert.equal((await POST(new Request('https://example.org/', { method: 'POST' }))).status, 400);
+});
+
+test('public API functions serve the Git backup without exposing a refresh action', async () => {
+  const response = {
+    setHeader() {}, status(code) { this.code = code; return this; }, json(body) { return body; },
+  };
+  const data = await require('../api/ipos')({ method: 'GET' }, response);
+  assert.equal(data.origin, 'github');
+  assert.equal(data.canRefresh, false);
+  assert.equal(response.code, 200);
+  const health = await require('../api/health')({ method: 'GET' }, response);
+  assert.equal(data.fetchedAt, health.fetchedAt);
+  assert.equal(Date.parse(health.nextScheduledAt) % INTERVAL, 0);
+  await require('../api/refresh')({ method: 'POST' }, response);
+  assert.equal(response.code, 405);
 });
 
 test('fixed UTC windows survive midnight, late starts and an early next trigger', async () => {
