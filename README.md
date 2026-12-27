@@ -36,7 +36,7 @@ npm start            # http://localhost:3000
 
 Any host that runs `node server.js` works. Nothing to build.
 
-- **Render**: point a Web Service at the repo. Build command empty, start command `node server.js`, health check `/api/health`. The free plan has an ephemeral disk, so the snapshot resets to the committed copy on deploy; the scheduler rebuilds it within 15 minutes, or immediately with the Refresh button.
+- **Render** runs `npm ci --omit=dev --ignore-scripts`, then `node server.js`. Use `/api/health` for health checks. The free plan resets its ephemeral disk to the committed snapshot on deploy.
 - **With a persistent disk** (Render paid, Fly volume, VPS): mount it and set `SNAPSHOT_PATH` to a file on it, e.g. `SNAPSHOT_PATH=/var/data/ipos.json`. The snapshot then survives restarts.
 - **Docker**: `docker build -t ipo-chart . && docker run -p 3000:3000 ipo-chart`. A `render.yaml` and `Dockerfile` are included.
 
@@ -96,7 +96,13 @@ The adapters read public pages in parallel. 5paisa embeds issue records in its p
 
 The [Listing gains tab](https://ipo-meter.vercel.app/#listing-gains) covers the last 30 calendar days in India. Every refresh reads Groww's listed records, 5paisa's recently listed table and Moneycontrol's listing opens. Each result needs a date and a positive pair of actual prices. The return is `(listing open − final issue price) / final issue price × 100`, rounded to two decimal places. Current trading prices, closing prices and GMP estimates are excluded.
 
-The `listings` array keeps the source pairs together. Two matching pairs earn a Cross-checked label. Ties use Groww, then 5paisa, then Moneycontrol and remain Unconfirmed. A missing result stays in the history until it ages out. New prices replace previous reports. Both the GitHub backup and the scheduled Vercel function validate the results.
+**Exchange verified** means two official records support the final issue price and opening price. Expand **Source checks** on a card to see the exchange, ISIN, source links and third-party reports.
+
+- For NSE listings, including dual listings, the [past issues API](https://www.nseindia.in/api/public-past-issues) supplies the final issue price. The [mainboard](https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv) and [Emerge](https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv) security lists identify the ISIN and confirm the listing date.
+- For BSE SME debuts, the verifier finds the [final listing notice](https://www.bsesme.com/NoticesnCirculars/Notices.aspx) and extracts the effective date, ticker, scrip code, ISIN and explicit public issue price from its PDF. Preliminary notices and price bands cannot verify a listing.
+- The daily exchange trading report (bhavcopy) must match that security, exchange and date with positive volume and a valid opening price. The two exchanges can open at different prices. The selected exchange's pair takes priority over third-party votes, and the return is recalculated.
+
+While waiting for a report, two matching provider pairs earn **Cross-checked**. Ties use Groww, then 5paisa, then Moneycontrol and remain **Awaiting verification**. Each four-hour refresh retries incomplete results and downloads each required trading report once per exchange and date. The `listings` array preserves provider reports separately from the cached exchange `proof`. Both publishers validate the evidence and returns, retaining confirmed prices through outages until the listing ages out of the 30-day history.
 
 ### Resolving disagreements
 
@@ -141,6 +147,8 @@ lib/adapters/ipomaster.js      ipomaster.net adapter
 lib/adapters/fivepaisa.js      5paisa public issue data
 lib/adapters/moneycontrol.js   Moneycontrol listing and subscription tables
 lib/adapters/groww.js          Groww listing prices and dates
+lib/adapters/exchange.js       NSE and BSE listing verification
+lib/listing-proof.js           exchange document URLs and evidence checks
 lib/listings.js                price comparisons, listing returns and rolling history
 lib/adapters/nse.js            NSE issue terms and consolidated subscriptions
 lib/official.js                verified terms, filings and saved evidence

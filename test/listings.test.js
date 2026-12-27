@@ -89,6 +89,7 @@ test('listing-day results leave Closed, persist in the GitHub backup and fail va
   const feeds = { alphave: [pending, { ...pending, name: 'Other issuer', symbol: 'OTHER' }], groww: [] };
   for (const adapter of adapters) t.mock.method(adapter, 'load', async () => feeds[adapter.id] || []);
   t.mock.method(require('../lib/adapters/nse'), 'load', async () => ({ results: new Map() }));
+  t.mock.method(require('../lib/adapters/exchange'), 'verify', async items => items);
   const before = await buildSnapshot(null);
   assert.equal(before.counts.closed, 2);
   feeds.groww.push({ ...row, listingDate: date });

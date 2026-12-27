@@ -2,8 +2,8 @@ FROM node:22-alpine
 
 WORKDIR /app
 
-# No dependencies: the app uses only the Node standard library.
-COPY package.json ./
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts
 COPY server.js ./
 COPY lib ./lib
 COPY scripts ./scripts

@@ -244,6 +244,15 @@ test('the card renders field labels, competing reports and escaped evidence in a
   assert.equal(element('sum-closing').textContent, '1');
   assert.equal(element('sum-high').textContent, '+5.90%');
   assert.equal(element('sort').hidden, true);
+  assert(result.includes('Awaiting verification'));
+  const item = snapshot.listings.find(i => i.name === 'A & B');
+  item.status = 'verified';
+  item.proof = { exchange: 'BSE', symbol: 'A&B', isin: 'INE000C01013', listingDate: item.listingDate,
+    issuePrice: 100, listingPrice: 105.9, checkedAt: now.toISOString(),
+    issueUrl: 'https://www.bseindia.com/notice.pdf', openUrl: 'https://www.bseindia.com/open.CSV' };
+  tab.click();
+  for (const label of ['Exchange verified', 'SME · BSE', 'BSE · A&amp;B', 'Final issue price ₹100',
+    'Opening price ₹105.90', item.proof.issueUrl, item.proof.openUrl]) assert(element('list').innerHTML.includes(label), label);
   tab.getAttribute = () => 'closed';
   tab.click();
   assert.equal(element('sort').hidden, false);

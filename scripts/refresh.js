@@ -26,6 +26,11 @@ const { backup } = require('../lib/publication');
     if (!snapshot) snapshot = await refresh();
     const failed = snapshot.sources.filter((s) => !s.ok);
     console.log('[refresh] published listing results', snapshot.listings?.length || 0);
+    for (const exchange of ['NSE', 'BSE']) {
+      const verified = snapshot.listings?.filter(item => item.proof?.exchange === exchange) || [];
+      console.log('[refresh]', exchange, 'verified', verified.length,
+        'including cached', verified.filter(item => item.proof.checkedAt !== snapshot.fetchedAt).length);
+    }
     console.log(`[refresh] ${snapshot.ipos.length} IPOs in ${Date.now() - started}ms`);
     console.log(`[refresh] live ${snapshot.counts.live} · upcoming ${snapshot.counts.upcoming} · closed ${snapshot.counts.closed}`);
     for (const source of snapshot.sources) {

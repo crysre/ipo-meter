@@ -126,9 +126,9 @@
 
   var statuses = { verified: 'Verified', 'cross-checked': 'Cross-checked', unconfirmed: 'Unconfirmed' };
 
-  function badge(check) {
+  function badge(check, label) {
     if (!check || !statuses[check.status]) return '';
-    return '<span class="confidence ' + esc(check.status) + '">' + esc(statuses[check.status]) + '</span>';
+    return '<span class="confidence ' + esc(check.status) + '">' + esc(label || statuses[check.status]) + '</span>';
   }
 
   function proofLink(proof) {
@@ -377,6 +377,17 @@
     var tone = gain > 0 ? 'gain' : gain < 0 ? 'loss' : 'flat';
     var difference = Math.round((item.listingPrice - item.issuePrice) * 100) / 100;
     var delta = difference === 0 ? 'Flat' : (difference > 0 ? '+' : '') + money(difference);
+    var proof = item.proof;
+    var label = proof ? 'Exchange verified' : item.status === 'unconfirmed' ? 'Awaiting verification' : 'Cross-checked';
+    var venue = proof ? ' · ' + esc(proof.exchange) : '';
+    var evidence = '';
+    if (proof) {
+      evidence = '<p><strong>' + esc(proof.exchange) + ' · ' + esc(proof.symbol) + '</strong> · ' + esc(proof.isin) + '</p>' +
+        '<div>' + proofLink({ source: 'Final issue price ' + money(proof.issuePrice), url: proof.issueUrl,
+          checkedAt: proof.checkedAt }) + '</div>' +
+        '<div>' + proofLink({ source: 'Opening price ' + money(proof.listingPrice), url: proof.openUrl,
+          published: proof.listingDate }) + (proof.exchange === 'NSE' ? ' · ZIP' : ' · CSV') + '</div>';
+    }
     var reports = item.reports.map(function (r) {
       var source = listingSources[r.sourceId];
       var selected = r.issuePrice === item.issuePrice && r.listingPrice === item.listingPrice;
@@ -386,12 +397,12 @@
     return '<article class="card listing-card">' +
       '<div class="card-head"><div class="card-ident">' +
         '<div class="card-name">' + esc(item.name) + '</div>' +
-        '<div class="card-type">' + esc(item.type) + ' · ' + esc(dateLabel(item.listingDate)) + '</div>' +
+        '<div class="card-type">' + esc(item.type) + venue + ' · ' + esc(dateLabel(item.listingDate)) + '</div>' +
       '</div><div class="listing-return ' + tone + '"><strong>' + gainLabel(gain) + '</strong>' +
         '<small>' + delta + '</small></div></div>' +
       '<dl class="listing-prices"><div><dt>Issue price</dt><dd>' + money(item.issuePrice) + '</dd></div>' +
         '<div><dt>Listing price</dt><dd>' + money(item.listingPrice) + '</dd></div></dl>' +
-      '<details class="comparison"><summary>Source checks ' + badge(item) + '</summary>' + reports +
+      '<details class="comparison"><summary>Source checks ' + badge(item, label) + '</summary>' + evidence + reports +
         '<div>Listing gain = (listing price − issue price) ÷ issue price × 100</div></details></article>';
   }
 

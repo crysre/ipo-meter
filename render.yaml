@@ -3,7 +3,7 @@ services:
     name: ipo-gmp-chart
     runtime: node
     plan: free
-    buildCommand: ""
+    buildCommand: npm ci --omit=dev --ignore-scripts
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
