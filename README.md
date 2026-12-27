@@ -7,7 +7,7 @@ The chart never scrapes in the browser. A small Node service rebuilds a snapshot
 ```
 browser  ──GET /api/ipos──▶  server  ──▶  data/ipos.json
                                │
-                               └── every 4h: four feeds ──▶ NSE and filings ──▶ merge ──▶ snapshot
+                               └── every 4h: five feeds ──▶ NSE and filings ──▶ merge ──▶ snapshot
 ```
 
 ## Run it locally
@@ -86,10 +86,17 @@ WantedBy=multi-user.target
 | [ipomaster.net](https://ipomaster.net/) | A second GMP reading, exchange, bidding dates, lot and price information, issue size and subscription |
 | [5paisa](https://www.5paisa.com/ipo/initial-public-offerings) | Bidding dates and issue size, plus listing date, price band, lot information and total subscription where available |
 | [Moneycontrol](https://www.moneycontrol.com/ipo/) | Upcoming and open terms, closed totals and listing information. Closed rows require a matching issue type and listing date from another feed. |
+| [Groww](https://groww.in/ipo) | Listed IPOs with reported final issue price, listing-day opening price and listing date |
 | [NSE](https://www.nseindia.in/market-data/all-upcoming-issues-ipo) | Issue periods, price bands, lots, explicitly denominated issue amounts and timestamped consolidated bid totals for matching symbols |
 | [Reviewed filings](data/official-filings.json) | Official documents checked manually, including the Utazzo prospectus. Each entry links to the original document. |
 
-The adapters read public pages in parallel. 5paisa embeds issue records in its page data. The adapter reads the upcoming, open and awaiting-listing records as JSON and converts rupees to crores. It skips drafts and historical results. A retail subscription multiple cannot substitute for the total.
+The adapters read public pages in parallel. 5paisa embeds issue records in its page data. The adapter reads the upcoming, open and awaiting-listing records as JSON and converts rupees to crores. It skips drafts. A retail subscription multiple cannot substitute for the total.
+
+### Listing gains
+
+The [Listing gains tab](https://ipo-meter.vercel.app/#listing-gains) covers the last 30 calendar days in India. Every refresh reads Groww's listed records, 5paisa's recently listed table and Moneycontrol's listing opens. Each result needs a date and a positive pair of actual prices. The return is `(listing open − final issue price) / final issue price × 100`, rounded to two decimal places. Current trading prices, closing prices and GMP estimates are excluded.
+
+The `listings` array keeps the source pairs together. Two matching pairs earn a Cross-checked label. Ties use Groww, then 5paisa, then Moneycontrol and remain Unconfirmed. A missing result stays in the history until it ages out. New prices replace previous reports. Both the GitHub backup and the scheduled Vercel function validate the results.
 
 ### Resolving disagreements
 
@@ -114,7 +121,7 @@ For issuers outside the NSE feed, add a reviewed document to `data/official-fili
 - **GMP percent** = GMP rupees ÷ upper price band × 100, to one decimal. A source's own percentage is never used or stored.
 - **Estimated listing price** = upper price band + GMP rupees.
 - **Retail minimum** = upper band × lot size × minimum retail lots (1 lot mainboard, 2 lots SME), or the minimum the source states when it states one. If the lot size is unknown, the retail minimum is "Not available".
-- **Groups**, by date in Asia/Kolkata: *live* = opens on or before today and closes on or after today; *upcoming* = opens after today; *closed* = closed before today and not yet listed. Already listed IPOs are dropped.
+- **Groups** follow Asia/Kolkata dates. IPOs leave Closed when the listing result arrives or the listing date passes. Only reported debuts appear in Listing gains.
 
 ## Failure behaviour
 
@@ -133,6 +140,8 @@ lib/adapters/alphave.js        alphave.in adapter
 lib/adapters/ipomaster.js      ipomaster.net adapter
 lib/adapters/fivepaisa.js      5paisa public issue data
 lib/adapters/moneycontrol.js   Moneycontrol listing and subscription tables
+lib/adapters/groww.js          Groww listing prices and dates
+lib/listings.js                price comparisons, listing returns and rolling history
 lib/adapters/nse.js            NSE issue terms and consolidated subscriptions
 lib/official.js                verified terms, filings and saved evidence
 lib/adapters/index.js          registered adapters

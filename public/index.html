@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IPO Chart</title>
-<meta name="description" content="Indian IPO GMP chart for mainboard and SME issues: grey market premium, price band, lot size, subscription and dates.">
+<meta name="description" content="Track Indian mainboard and SME IPOs, GMP, issue prices, listing prices and listing-day gains or losses.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
@@ -35,16 +35,16 @@
 
   <section class="summary" aria-label="Summary">
     <div class="sum-card">
-      <div class="sum-label">Live</div>
+      <div class="sum-label" id="live-label">Live</div>
       <div class="sum-value" id="sum-live">&ndash;</div>
     </div>
     <div class="sum-card">
-      <div class="sum-label">Closing today</div>
+      <div class="sum-label" id="closing-label">Closing today</div>
       <div class="sum-value" id="sum-closing">&ndash;</div>
       <div class="sum-sub" id="sum-closing-names"></div>
     </div>
     <div class="sum-card">
-      <div class="sum-label">Highest GMP</div>
+      <div class="sum-label" id="high-label">Highest GMP</div>
       <div class="sum-value" id="sum-high">&ndash;</div>
       <div class="sum-sub" id="sum-high-name"></div>
     </div>
@@ -54,6 +54,7 @@
     <button class="tab" type="button" data-tab="upcoming" aria-pressed="false">Upcoming (<span data-count="upcoming">0</span>)</button>
     <button class="tab" type="button" data-tab="live" aria-pressed="false">Live (<span data-count="live">0</span>)</button>
     <button class="tab" type="button" data-tab="closed" aria-pressed="false">Closed (<span data-count="closed">0</span>)</button>
+    <button class="tab" type="button" data-tab="listed" aria-pressed="false">Listing gains (<span data-count="listed">0</span>)</button>
   </div>
 
   <div class="controls">
@@ -64,15 +65,21 @@
       <option value="listing">Listing date</option>
       <option value="subscription">Subscription</option>
     </select>
+    <select id="listing-sort" class="sort" aria-label="Sort listings" hidden>
+      <option value="recent">Newest first</option>
+      <option value="highest">Highest gain</option>
+      <option value="lowest">Lowest gain</option>
+    </select>
   </div>
 
+  <p id="listing-note" hidden>Last 30 days · Gain or loss from the final issue price to the listing-day opening price.</p>
   <section id="list" class="list" aria-live="polite" aria-busy="true"></section>
   <p id="empty" class="empty" hidden></p>
 
   <footer class="footer">
     <p id="updated">Loading&hellip;</p>
     <p>GMP is an unofficial, unregulated grey-market quote reported by third parties. It is not a price, a prediction or investment advice, and it changes through the day. This page is information only: it is not a recommendation to buy or sell.</p>
-    <p class="sources">Sources include <a href="https://www.alphave.in/ipo" target="_blank" rel="noopener">Alphave</a>, <a href="https://ipomaster.net" target="_blank" rel="noopener">IPO Master</a> and <a href="https://www.5paisa.com/ipo/initial-public-offerings" target="_blank" rel="noopener">5paisa</a>.</p>
+    <p class="sources">Sources include <a href="https://www.alphave.in/ipo" target="_blank" rel="noopener">Alphave</a>, <a href="https://ipomaster.net" target="_blank" rel="noopener">IPO Master</a>, <a href="https://www.5paisa.com/ipo/initial-public-offerings" target="_blank" rel="noopener">5paisa</a> and <a href="https://groww.in/ipo" target="_blank" rel="noopener">Groww</a>.</p>
     <p>Verified figures come from <a href="https://www.nseindia.in/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener">NSE</a> or a reviewed filing. Cross-checked means multiple sources agree by majority, or 5paisa and <a href="https://www.moneycontrol.com/ipo/" target="_blank" rel="noopener">Moneycontrol</a> agree while the other two differ. Unconfirmed figures lack agreement, comparable update times or a second source.</p>
     <p>Ties favour 5paisa, then Moneycontrol, IPO Master and Alphave. GMP uses the median of reported quotes. Expand “Source checks” to see the evidence.</p>
   </footer>

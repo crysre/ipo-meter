@@ -226,4 +226,26 @@ test('the card renders field labels, competing reports and escaped evidence in a
   ipo.checks.dates.proof.url = 'javascript:alert(1)';
   tab.click();
   assert(!element('list').innerHTML.includes('javascript:'));
+
+  const { buildListings } = require('../lib/listings');
+  snapshot.listings = buildListings([['A & B', 105.9], ['Loss', 79], ['Flat', 100]].map(([name, listingPrice]) =>
+    ({ kind: 'listing', name, sourceId: 'groww', type: 'SME', listingDate: '2026-12-24',
+      issuePrice: 100, listingPrice })), [], '2026-12-27');
+  tab.getAttribute = () => 'listed';
+  element('listing-sort').value = 'lowest';
+  tab.click();
+  const result = element('list').innerHTML;
+  for (const label of ['A &amp; B', 'Listing price', '₹105.90', '+5.90%', '-21.00%', '0.00%', 'Flat', 'Groww']) {
+    assert(result.includes(label), label);
+  }
+  assert(result.indexOf('-21.00%') < result.indexOf('+5.90%'));
+  assert(!result.includes('Estimated listing'));
+  assert.equal(element('sum-live').textContent, '1');
+  assert.equal(element('sum-closing').textContent, '1');
+  assert.equal(element('sum-high').textContent, '+5.90%');
+  assert.equal(element('sort').hidden, true);
+  tab.getAttribute = () => 'closed';
+  tab.click();
+  assert.equal(element('sort').hidden, false);
+  assert.equal(element('live-label').textContent, 'Live');
 });

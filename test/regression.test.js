@@ -77,6 +77,7 @@ test('one IPO from one source verifies even years after the snapshot date', asyn
     priceUpper: 100, lotSize: 1000, openDate: '2024-01-01', closeDate: '2024-01-03' };
   t.mock.method(adapters[0], 'load', async () => [row]);
   for (const adapter of adapters.slice(1)) t.mock.method(adapter, 'load', async () => { throw Error('offline'); });
+  t.mock.method(store, 'readSnapshot', () => null);
   t.mock.method(store, 'writeSnapshot', () => {});
   const snapshot = await run();
   assert.equal(snapshot.sources[1].ok, false);

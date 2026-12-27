@@ -7,7 +7,7 @@
 
   var state = {
     snapshot: null,
-    tab: 'live',
+    tab: window.location && window.location.hash === '#listing-gains' ? 'listed' : 'live',
     query: '',
     sort: 'gmp',
     busy: false,
@@ -18,6 +18,11 @@
     empty: document.getElementById('empty'),
     search: document.getElementById('search'),
     sort: document.getElementById('sort'),
+    listingSort: document.getElementById('listing-sort'),
+    listingNote: document.getElementById('listing-note'),
+    liveLabel: document.getElementById('live-label'),
+    closingLabel: document.getElementById('closing-label'),
+    highLabel: document.getElementById('high-label'),
     refresh: document.getElementById('refresh-btn'),
     theme: document.getElementById('theme-toggle'),
     toast: document.getElementById('toast'),
@@ -224,6 +229,9 @@
   /* ------------------------------------------------------------- render -- */
 
   function renderSummary(rows, today) {
+    el.liveLabel.textContent = 'Live';
+    el.closingLabel.textContent = 'Closing today';
+    el.highLabel.textContent = 'Highest GMP';
     var live = rows.filter(function (i) { return i.group === 'live'; });
     var closing = live.filter(function (i) { return i.closeDate === today; });
 
@@ -251,8 +259,8 @@
     }
   }
 
-  function renderTabs(rows) {
-    var counts = { live: 0, upcoming: 0, closed: 0 };
+  function renderTabs(rows, listings) {
+    var counts = { live: 0, upcoming: 0, closed: 0, listed: listings.length };
     rows.forEach(function (ipo) {
       if (counts[ipo.group] !== undefined) counts[ipo.group] += 1;
     });
@@ -340,26 +348,87 @@
     '</article>';
   }
 
+  var listingSources = {
+    groww: ['Groww', 'https://groww.in/ipo'],
+    fivepaisa: ['5paisa', 'https://www.5paisa.com/ipo/initial-public-offerings'],
+    moneycontrol: ['Moneycontrol', 'https://www.moneycontrol.com/ipo/'],
+  };
+
+  function gainLabel(value) {
+    return (value > 0 ? '+' : '') + value.toFixed(2) + '%';
+  }
+
+  function renderListingSummary(listings) {
+    el.liveLabel.textContent = 'Gainers';
+    el.closingLabel.textContent = 'Decliners';
+    el.highLabel.textContent = 'Best debut';
+    el.sumLive.textContent = String(listings.filter(function (r) { return r.gainPercent > 0; }).length);
+    el.sumClosing.textContent = String(listings.filter(function (r) { return r.gainPercent < 0; }).length);
+    el.sumClosingNames.textContent = '';
+    var best = listings.reduce(function (winner, r) {
+      return !winner || r.gainPercent > winner.gainPercent ? r : winner;
+    }, null);
+    el.sumHigh.textContent = best ? gainLabel(best.gainPercent) : '—';
+    el.sumHighName.textContent = best ? best.name : '';
+  }
+
+  function listingCard(item) {
+    var gain = item.gainPercent;
+    var tone = gain > 0 ? 'gain' : gain < 0 ? 'loss' : 'flat';
+    var difference = Math.round((item.listingPrice - item.issuePrice) * 100) / 100;
+    var delta = difference === 0 ? 'Flat' : (difference > 0 ? '+' : '') + money(difference);
+    var reports = item.reports.map(function (r) {
+      var source = listingSources[r.sourceId];
+      var selected = r.issuePrice === item.issuePrice && r.listingPrice === item.listingPrice;
+      return '<div><a target="_blank" rel="noopener noreferrer" href="' + source[1] + '">' + source[0] +
+        '</a> · ' + money(r.issuePrice) + ' → ' + money(r.listingPrice) + (selected ? '' : ' · Different prices') + '</div>';
+    }).join('');
+    return '<article class="card listing-card">' +
+      '<div class="card-head"><div class="card-ident">' +
+        '<div class="card-name">' + esc(item.name) + '</div>' +
+        '<div class="card-type">' + esc(item.type) + ' · ' + esc(dateLabel(item.listingDate)) + '</div>' +
+      '</div><div class="listing-return ' + tone + '"><strong>' + gainLabel(gain) + '</strong>' +
+        '<small>' + delta + '</small></div></div>' +
+      '<dl class="listing-prices"><div><dt>Issue price</dt><dd>' + money(item.issuePrice) + '</dd></div>' +
+        '<div><dt>Listing price</dt><dd>' + money(item.listingPrice) + '</dd></div></dl>' +
+      '<details class="comparison"><summary>Source checks ' + badge(item) + '</summary>' + reports +
+        '<div>Listing gain = (listing price − issue price) ÷ issue price × 100</div></details></article>';
+  }
+
   var EMPTY = {
     live: 'No live IPOs',
     upcoming: 'No upcoming IPOs',
     closed: 'No closed IPOs',
+    listed: 'No listing prices available in the past 30 days',
   };
 
   function render() {
     var rows = activeIpos();
     var today = todayIst();
-    renderSummary(rows, today);
-    renderTabs(rows);
+    var listed = state.tab === 'listed';
+    var listings = (state.snapshot.listings || []).filter(function (item) {
+      var age = Date.parse(today) - Date.parse(item.listingDate);
+      return age >= 0 && age < 30 * 86400000;
+    });
+    el.sort.hidden = listed;
+    el.listingSort.hidden = !listed;
+    el.listingNote.hidden = !listed;
+    if (listed) renderListingSummary(listings);
+    else renderSummary(rows, today);
+    renderTabs(rows, listings);
 
-    var inTab = rows.filter(function (ipo) { return ipo.group === state.tab; });
+    var inTab = listed ? listings : rows.filter(function (ipo) { return ipo.group === state.tab; });
     var query = state.query.trim().toLowerCase();
     var filtered = query
       ? inTab.filter(function (ipo) { return String(ipo.name).toLowerCase().indexOf(query) !== -1; })
       : inTab;
-    var visible = sortIpos(filtered);
+    var visible = listed ? filtered.slice() : sortIpos(filtered);
+    if (listed && el.listingSort.value !== 'recent') {
+      var direction = el.listingSort.value === 'lowest' ? 1 : -1;
+      visible.sort(function (a, b) { return (a.gainPercent - b.gainPercent) * direction; });
+    }
 
-    el.list.innerHTML = visible.map(cardHtml).join('');
+    el.list.innerHTML = visible.map(listed ? listingCard : cardHtml).join('');
     el.list.setAttribute('aria-busy', 'false');
 
     if (visible.length === 0) {
@@ -397,7 +466,7 @@
   /* --------------------------------------------------------------- data -- */
 
   function setSnapshot(snapshot) {
-    if (!snapshot || !Array.isArray(snapshot.ipos) || !snapshot.ipos.length) return false;
+    if (!snapshot || !Array.isArray(snapshot.ipos) || (!snapshot.ipos.length && !(snapshot.listings || []).length)) return false;
     if (state.snapshot && Date.parse(snapshot.fetchedAt) <= Date.parse(state.snapshot.fetchedAt)) return true;
     state.snapshot = snapshot;
     renderFooter();
@@ -513,6 +582,10 @@
   el.tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       state.tab = tab.getAttribute('data-tab');
+      if (window.history && (state.tab === 'listed' || window.location.hash === '#listing-gains')) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search +
+          (state.tab === 'listed' ? '#listing-gains' : ''));
+      }
       render();
     });
   });
@@ -526,6 +599,8 @@
     state.sort = el.sort.value;
     render();
   });
+
+  el.listingSort.addEventListener('change', render);
 
   el.refresh.addEventListener('click', function () {
     doRefresh({ silent: false });
