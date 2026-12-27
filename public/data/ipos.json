@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-27T05:52:05.288Z",
-  "fetchedAtIst": "27 Dec 2026, 11:22 am",
+  "fetchedAt": "2026-12-27T15:23:31.716Z",
+  "fetchedAtIst": "27 Dec 2026, 08:53 pm",
   "today": "2026-12-27",
   "refreshHours": 4,
   "sources": [
@@ -52,13 +52,13 @@
       "openDate": "2026-12-18",
       "closeDate": "2026-12-22",
       "listingDate": "2026-12-28",
-      "gmp": 264.5,
-      "gmpPercent": 49.1,
+      "gmp": 263.75,
+      "gmpPercent": 48.9,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 264.5
+          "gmp": 263
         },
         {
           "source": "ipomaster.net",
@@ -70,7 +70,7 @@
       "retailLots": 1,
       "retailLotSize": 27,
       "retailBasis": "source",
-      "estListing": 803.5,
+      "estListing": 802.75,
       "conflicts": [
         {
           "field": "subscription",
@@ -95,6 +95,64 @@
       "sourceUrls": [
         "https://www.alphave.in/ipo",
         "https://ipomaster.net/",
+        "https://www.5paisa.com/ipo/initial-public-offerings"
+      ],
+      "group": "closed"
+    },
+    {
+      "id": "ndr-invit-trust",
+      "key": "ndrinvit",
+      "name": "NDR InvIT Trust",
+      "type": "Mainboard",
+      "symbol": "NDRINVIT",
+      "exchange": "NSE & BSE",
+      "priceLower": 144,
+      "priceUpper": 145,
+      "lotSize": null,
+      "minLots": 1,
+      "issueSizeCr": 750,
+      "issueSizeLabel": "₹750 Cr",
+      "subscription": 1.29,
+      "openDate": "2026-12-18",
+      "closeDate": "2026-12-22",
+      "listingDate": "2026-12-31",
+      "gmp": 0,
+      "gmpPercent": 0,
+      "gmpMethod": "single source",
+      "gmpSources": [
+        {
+          "source": "alphave.in",
+          "gmp": 0
+        }
+      ],
+      "gmpIgnoredZeros": 0,
+      "retailMin": null,
+      "retailLots": null,
+      "retailLotSize": null,
+      "retailBasis": "unavailable",
+      "estListing": 145,
+      "conflicts": [
+        {
+          "field": "issueSizeCr",
+          "method": "tie",
+          "choices": [
+            {
+              "value": 750,
+              "sources": [
+                "5paisa.com"
+              ]
+            },
+            {
+              "value": 755.21,
+              "sources": [
+                "alphave.in"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://www.alphave.in/ipo",
         "https://www.5paisa.com/ipo/initial-public-offerings"
       ],
       "group": "closed"
@@ -169,64 +227,6 @@
       "group": "closed"
     },
     {
-      "id": "ndr-invit-trust",
-      "key": "ndrinvit",
-      "name": "NDR InvIT Trust",
-      "type": "Mainboard",
-      "symbol": "NDRINVIT",
-      "exchange": "NSE & BSE",
-      "priceLower": 144,
-      "priceUpper": 145,
-      "lotSize": null,
-      "minLots": 1,
-      "issueSizeCr": 750,
-      "issueSizeLabel": "₹750 Cr",
-      "subscription": 1.29,
-      "openDate": "2026-12-18",
-      "closeDate": "2026-12-22",
-      "listingDate": "2026-12-31",
-      "gmp": 0,
-      "gmpPercent": 0,
-      "gmpMethod": "single source",
-      "gmpSources": [
-        {
-          "source": "alphave.in",
-          "gmp": 0
-        }
-      ],
-      "gmpIgnoredZeros": 0,
-      "retailMin": null,
-      "retailLots": null,
-      "retailLotSize": null,
-      "retailBasis": "unavailable",
-      "estListing": 145,
-      "conflicts": [
-        {
-          "field": "issueSizeCr",
-          "method": "tie",
-          "choices": [
-            {
-              "value": 750,
-              "sources": [
-                "5paisa.com"
-              ]
-            },
-            {
-              "value": 755.21,
-              "sources": [
-                "alphave.in"
-              ]
-            }
-          ]
-        }
-      ],
-      "sourceUrls": [
-        "https://www.alphave.in/ipo",
-        "https://www.5paisa.com/ipo/initial-public-offerings"
-      ],
-      "group": "closed"
-    },
-    {
       "id": "eco-fuel-systems-limited",
       "key": "ecofuelsystems",
       "name": "Eco Fuel Systems (India) Limited",
@@ -243,13 +243,13 @@
       "openDate": "2026-12-21",
       "closeDate": "2026-12-23",
       "listingDate": "2026-12-29",
-      "gmp": 11.5,
-      "gmpPercent": 10.6,
+      "gmp": 8.5,
+      "gmpPercent": 7.9,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 12
+          "gmp": 6
         },
         {
           "source": "ipomaster.net",
@@ -261,7 +261,7 @@
       "retailLots": 2,
       "retailLotSize": 1200,
       "retailBasis": "source",
-      "estListing": 119.5,
+      "estListing": 116.5,
       "conflicts": [
         {
           "field": "subscription",
@@ -498,13 +498,13 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 0.63,
-      "gmpPercent": 0.6,
+      "gmp": 0.5,
+      "gmpPercent": 0.5,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 0.25
+          "gmp": 0
         },
         {
           "source": "ipomaster.net",
@@ -516,7 +516,7 @@
       "retailLots": 1,
       "retailLotSize": 153,
       "retailBasis": "source",
-      "estListing": 98.63,
+      "estListing": 98.5,
       "conflicts": [
         {
           "field": "subscription",
@@ -675,13 +675,13 @@
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 16.25,
+      "gmp": 16.13,
       "gmpPercent": 6.1,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 14.5
+          "gmp": 14.25
         },
         {
           "source": "ipomaster.net",
@@ -693,7 +693,7 @@
       "retailLots": 1,
       "retailLotSize": 56,
       "retailBasis": "source",
-      "estListing": 281.25,
+      "estListing": 281.13,
       "conflicts": [],
       "sourceUrls": [
         "https://www.alphave.in/ipo",
