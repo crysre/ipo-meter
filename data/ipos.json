@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "fetchedAt": "2026-12-29T08:10:59.829Z",
-  "fetchedAtIst": "29 Dec 2026, 01:40 pm",
+  "fetchedAt": "2026-12-29T16:10:59.877Z",
+  "fetchedAtIst": "29 Dec 2026, 09:40 pm",
   "today": "2026-12-29",
   "refreshHours": 4,
   "sources": [
@@ -31,7 +31,7 @@
       "name": "Moneycontrol",
       "url": "https://www.moneycontrol.com/ipo/",
       "ok": true,
-      "count": 12
+      "count": 13
     },
     {
       "id": "groww",
@@ -101,7 +101,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -110,19 +110,19 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "issueSizeCr": {
           "value": 750,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 103,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     },
@@ -169,7 +169,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -178,19 +178,19 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "issueSizeCr": {
           "value": 400,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 105,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     },
@@ -206,7 +206,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=KBUILD",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -215,13 +215,13 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=KBUILD",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 110,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=KBUILD",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     },
@@ -237,7 +237,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -246,19 +246,19 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "issueSizeCr": {
           "value": 3409.5,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 153,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     },
@@ -274,7 +274,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=SME&symbol=CONCEPTIA",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -283,13 +283,13 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=SME&symbol=CONCEPTIA",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 1600,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=SME&symbol=CONCEPTIA",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     },
@@ -305,7 +305,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=TRANSLINE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -314,13 +314,13 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=TRANSLINE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 56,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=TRANSLINE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     },
@@ -336,7 +336,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=OSWALCABLE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -345,13 +345,13 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=OSWALCABLE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 141,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=OSWALCABLE",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     },
@@ -367,7 +367,7 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SFIL",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "priceBand": {
           "value": [
@@ -376,13 +376,13 @@
           ],
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SFIL",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         },
         "lotSize": {
           "value": 260,
           "source": "NSE",
           "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SFIL",
-          "checkedAt": "2026-12-29T08:10:59.829Z"
+          "checkedAt": "2026-12-29T16:10:59.877Z"
         }
       }
     }
@@ -456,7 +456,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -480,7 +480,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -493,7 +493,7 @@
             "value": 103,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "issueSizeCr": {
@@ -507,7 +507,7 @@
             "value": 750,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "subscription": {
@@ -526,7 +526,7 @@
             "bids": 36935903,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=INVIT&symbol=NDRINVIT",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "gmp": {
@@ -582,13 +582,13 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 9,
-      "gmpPercent": 6.3,
+      "gmp": 9.63,
+      "gmpPercent": 6.8,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 9
+          "gmp": 10.25
         },
         {
           "source": "ipomaster.net",
@@ -600,7 +600,7 @@
       "retailLots": 1,
       "retailLotSize": 105,
       "retailBasis": "source",
-      "estListing": 151,
+      "estListing": 151.63,
       "checks": {
         "type": {
           "status": "cross-checked",
@@ -633,7 +633,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -658,7 +658,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -673,7 +673,7 @@
             "value": 105,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "minLots": {
@@ -701,7 +701,7 @@
             "value": 400,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "subscription": {
@@ -720,11 +720,11 @@
             "bids": 891996840,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SUPREET",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "gmp": {
-          "status": "cross-checked",
+          "status": "unconfirmed",
           "sources": [
             "alphave.in",
             "ipomaster.net"
@@ -800,13 +800,13 @@
       "openDate": "2026-12-22",
       "closeDate": "2026-12-24",
       "listingDate": "2026-12-30",
-      "gmp": 2,
-      "gmpPercent": 1.5,
+      "gmp": 2.5,
+      "gmpPercent": 1.8,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 2
+          "gmp": 3
         },
         {
           "source": "ipomaster.net",
@@ -818,7 +818,7 @@
       "retailLots": 1,
       "retailLotSize": 110,
       "retailBasis": "source",
-      "estListing": 138,
+      "estListing": 138.5,
       "checks": {
         "type": {
           "status": "cross-checked",
@@ -851,7 +851,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=KBUILD",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -876,7 +876,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=KBUILD",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -891,7 +891,7 @@
             "value": 110,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=KBUILD",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "minLots": {
@@ -933,11 +933,11 @@
             "bids": 45167100,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=KBUILD",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "gmp": {
-          "status": "cross-checked",
+          "status": "unconfirmed",
           "sources": [
             "alphave.in",
             "ipomaster.net"
@@ -1021,7 +1021,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -1046,7 +1046,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -1061,7 +1061,7 @@
             "value": 153,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "minLots": {
@@ -1089,7 +1089,7 @@
             "value": 3409.5,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "subscription": {
@@ -1108,7 +1108,7 @@
             "bids": 356170995,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SDE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "gmp": {
@@ -1318,21 +1318,21 @@
       "minLots": 2,
       "issueSizeCr": 21.07,
       "issueSizeLabel": "₹21.07 Cr",
-      "subscription": 34.46,
+      "subscription": 120.89,
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 48.75,
-      "gmpPercent": 60.2,
+      "gmp": 47.5,
+      "gmpPercent": 58.6,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 50
+          "gmp": 45
         },
         {
           "source": "ipomaster.net",
-          "gmp": 47.5
+          "gmp": 50
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -1340,7 +1340,7 @@
       "retailLots": 2,
       "retailLotSize": 1600,
       "retailBasis": "source",
-      "estListing": 129.75,
+      "estListing": 128.5,
       "checks": {
         "type": {
           "status": "cross-checked",
@@ -1374,7 +1374,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=SME&symbol=CONCEPTIA",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -1400,7 +1400,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=SME&symbol=CONCEPTIA",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -1416,7 +1416,7 @@
             "value": 1600,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=SME&symbol=CONCEPTIA",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "minLots": {
@@ -1462,19 +1462,19 @@
           "method": "untimed",
           "choices": [
             {
-              "value": 34.46,
+              "value": 120.89,
               "sources": [
                 "Moneycontrol"
               ]
             },
             {
-              "value": 118.86,
+              "value": 194.33,
               "sources": [
                 "ipomaster.net"
               ]
             },
             {
-              "value": 117.38,
+              "value": 180.66,
               "sources": [
                 "alphave.in"
               ]
@@ -1503,21 +1503,21 @@
       "minLots": 1,
       "issueSizeCr": 435,
       "issueSizeLabel": "₹435 Cr",
-      "subscription": 0.96,
+      "subscription": 0.98,
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 3.5,
-      "gmpPercent": 3.3,
+      "gmp": 2,
+      "gmpPercent": 1.9,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 3
+          "gmp": 2
         },
         {
           "source": "ipomaster.net",
-          "gmp": 4
+          "gmp": 2
         }
       ],
       "gmpIgnoredZeros": 0,
@@ -1525,7 +1525,7 @@
       "retailLots": 1,
       "retailLotSize": 141,
       "retailBasis": "source",
-      "estListing": 109.5,
+      "estListing": 108,
       "checks": {
         "type": {
           "status": "cross-checked",
@@ -1559,7 +1559,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=OSWALCABLE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -1585,7 +1585,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=OSWALCABLE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -1601,7 +1601,7 @@
             "value": 141,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=OSWALCABLE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "minLots": {
@@ -1627,24 +1627,13 @@
           ]
         },
         "subscription": {
-          "status": "verified",
+          "status": "unconfirmed",
           "sources": [
-            "NSE",
-            "alphave.in"
-          ],
-          "proof": {
-            "value": 0.96,
-            "asOf": "2026-12-29T13:36:00+05:30",
-            "basis": "consolidated",
-            "offered": 29685953,
-            "bids": 28428843,
-            "source": "NSE",
-            "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=OSWALCABLE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
-          }
+            "Moneycontrol"
+          ]
         },
         "gmp": {
-          "status": "unconfirmed",
+          "status": "cross-checked",
           "sources": [
             "alphave.in",
             "ipomaster.net"
@@ -1674,25 +1663,24 @@
         },
         {
           "field": "subscription",
-          "method": "official",
+          "method": "untimed",
           "choices": [
             {
-              "value": 0.96,
-              "sources": [
-                "NSE",
-                "alphave.in"
-              ]
-            },
-            {
-              "value": 0.42,
+              "value": 0.98,
               "sources": [
                 "Moneycontrol"
               ]
             },
             {
-              "value": 0.95,
+              "value": 1.39,
               "sources": [
                 "ipomaster.net"
+              ]
+            },
+            {
+              "value": 1.346,
+              "sources": [
+                "alphave.in"
               ]
             }
           ]
@@ -1719,17 +1707,17 @@
       "minLots": 1,
       "issueSizeCr": 429.07,
       "issueSizeLabel": "₹429.07 Cr",
-      "subscription": 2.6,
+      "subscription": 2.63,
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
-      "gmp": 4.5,
-      "gmpPercent": 1.7,
+      "gmp": 3.38,
+      "gmpPercent": 1.3,
       "gmpMethod": "median",
       "gmpSources": [
         {
           "source": "alphave.in",
-          "gmp": 5
+          "gmp": 2.75
         },
         {
           "source": "ipomaster.net",
@@ -1741,7 +1729,7 @@
       "retailLots": 1,
       "retailLotSize": 56,
       "retailBasis": "source",
-      "estListing": 269.5,
+      "estListing": 268.38,
       "checks": {
         "type": {
           "status": "cross-checked",
@@ -1775,7 +1763,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=TRANSLINE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -1801,7 +1789,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=TRANSLINE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -1817,7 +1805,7 @@
             "value": 56,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=TRANSLINE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "minLots": {
@@ -1844,21 +1832,10 @@
           ]
         },
         "subscription": {
-          "status": "verified",
+          "status": "unconfirmed",
           "sources": [
-            "NSE",
-            "alphave.in"
-          ],
-          "proof": {
-            "value": 2.6,
-            "asOf": "2026-12-29T13:36:00+05:30",
-            "basis": "consolidated",
-            "offered": 11334050,
-            "bids": 29458128,
-            "source": "NSE",
-            "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=TRANSLINE",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
-          }
+            "Moneycontrol"
+          ]
         },
         "gmp": {
           "status": "unconfirmed",
@@ -1871,25 +1848,19 @@
       "conflicts": [
         {
           "field": "subscription",
-          "method": "official",
+          "method": "untimed",
           "choices": [
             {
-              "value": 2.6,
-              "sources": [
-                "NSE",
-                "alphave.in"
-              ]
-            },
-            {
-              "value": 1.63,
+              "value": 2.63,
               "sources": [
                 "Moneycontrol"
               ]
             },
             {
-              "value": 2.53,
+              "value": 3.3,
               "sources": [
-                "ipomaster.net"
+                "ipomaster.net",
+                "alphave.in"
               ]
             }
           ]
@@ -1916,7 +1887,7 @@
       "minLots": 1,
       "issueSizeCr": 150.48,
       "issueSizeLabel": "₹150.48 Cr",
-      "subscription": 4.65,
+      "subscription": 4.7,
       "openDate": "2026-12-28",
       "closeDate": "2026-12-30",
       "listingDate": "2027-01-04",
@@ -1972,7 +1943,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SFIL",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "listingDate": {
@@ -1998,7 +1969,7 @@
             ],
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SFIL",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "lotSize": {
@@ -2014,7 +1985,7 @@
             "value": 260,
             "source": "NSE",
             "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SFIL",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
+            "checkedAt": "2026-12-29T16:10:59.877Z"
           }
         },
         "minLots": {
@@ -2040,20 +2011,10 @@
           ]
         },
         "subscription": {
-          "status": "verified",
+          "status": "unconfirmed",
           "sources": [
-            "NSE"
-          ],
-          "proof": {
-            "value": 4.65,
-            "asOf": "2026-12-29T13:36:00+05:30",
-            "basis": "consolidated",
-            "offered": 26400000,
-            "bids": 122743400,
-            "source": "NSE",
-            "url": "https://www.nseindia.in/market-data/issue-information?series=EQ&symbol=SFIL",
-            "checkedAt": "2026-12-29T08:10:59.829Z"
-          }
+            "Moneycontrol"
+          ]
         },
         "gmp": {
           "status": "cross-checked",
@@ -2086,29 +2047,18 @@
         },
         {
           "field": "subscription",
-          "method": "official",
+          "method": "untimed",
           "choices": [
             {
-              "value": 4.65,
-              "sources": [
-                "NSE"
-              ]
-            },
-            {
-              "value": 2.83,
+              "value": 4.7,
               "sources": [
                 "Moneycontrol"
               ]
             },
             {
-              "value": 4.51,
+              "value": 5.71,
               "sources": [
-                "ipomaster.net"
-              ]
-            },
-            {
-              "value": 4.639,
-              "sources": [
+                "ipomaster.net",
                 "alphave.in"
               ]
             }
@@ -2274,12 +2224,31 @@
           "sourceId": "fivepaisa",
           "issuePrice": 108,
           "listingPrice": 90
+        },
+        {
+          "sourceId": "moneycontrol",
+          "issuePrice": 108,
+          "listingPrice": 90
         }
       ],
       "issuePrice": 108,
       "listingPrice": 90,
       "gainPercent": -16.67,
-      "status": "cross-checked"
+      "status": "verified",
+      "proof": {
+        "exchange": "NSE",
+        "isin": "INE1CBG01019",
+        "issuePrice": 108,
+        "issueUrl": "https://www.nseindia.in/api/public-past-issues",
+        "key": "ecofuelsystems",
+        "symbol": "ECOFUEL",
+        "listingDate": "2026-12-29",
+        "series": "ST",
+        "volume": 420000,
+        "listingPrice": 90,
+        "openUrl": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261229_F_0000.csv.zip",
+        "checkedAt": "2026-12-29T12:10:59.808Z"
+      }
     },
     {
       "key": "neptuneholidays",
@@ -2417,6 +2386,11 @@
           "sourceId": "groww",
           "issuePrice": 425,
           "listingPrice": 509
+        },
+        {
+          "sourceId": "moneycontrol",
+          "issuePrice": 425,
+          "listingPrice": 509
         }
       ],
       "issuePrice": 425,
@@ -2531,11 +2505,6 @@
         },
         {
           "sourceId": "fivepaisa",
-          "issuePrice": 153,
-          "listingPrice": 166
-        },
-        {
-          "sourceId": "moneycontrol",
           "issuePrice": 153,
           "listingPrice": 166
         }
