@@ -5,11 +5,11 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(snapshot.fetchedAt));
 });
 
-test("navigation, source links, chart, filters and theme work on the built site", async ({ page }) => {
+test("navigation, source links, prices, filters and theme work on the built site", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "IPO Meter" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "IPO Chart" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Live \(/ })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: /^Listing gains/ }).click();
   await expect(page).toHaveURL(/#listing-gains$/);
@@ -18,8 +18,8 @@ test("navigation, source links, chart, filters and theme work on the built site"
     await page.getByLabel("Sort listings").selectOption("highest");
     const best = Math.max(...snapshot.listings.map(item => item.gainPercent));
     await expect(page.locator("article").first()).toContainText(best.toFixed(2) + "%");
-    await page.getByRole("button", { name: "Show gain distribution" }).click();
-    await expect(page.locator("figure svg").first()).toBeVisible();
+    await expect(page.locator(".listing-prices").first()).toBeVisible();
+    await expect(page.locator(".controls button")).toHaveCount(0);
     const search = page.getByRole("searchbox");
     await search.fill("impossible-company-1234");
     await expect(page.getByText("No IPOs match your search")).toBeVisible();

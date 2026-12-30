@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "IPO Meter | Indian IPOs and listing gains",
-  description: "Track Indian mainboard and SME IPO prices, subscriptions, GMP, and listing gains.",
+  title: "IPO Chart",
+  description: "Track Indian mainboard and SME IPOs, GMP, issue prices, listing prices and listing-day gains or losses.",
 };
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f6fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#10141b" }],
+  viewportFit: "cover",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f2f2f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" }],
 };
 
 const themeScript = `try {
@@ -19,7 +20,7 @@ const themeScript = `try {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en" suppressHydrationWarning>
-    <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+    <head><link rel="stylesheet" href="/styles.css" /><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
     <body>{children}</body>
   </html>;
 }

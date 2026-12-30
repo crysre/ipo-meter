@@ -4,10 +4,9 @@ import type { IPO, Listing, Snapshot } from "./snapshot";
 export const today = (now: number) => todayIst(new Date(now));
 export const unavailable = "Not available";
 export const integer = new Intl.NumberFormat("en-IN");
-const decimals = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export function money(n: number | null) {
   if (n == null) return unavailable;
-  return (n < 0 ? "-₹" : "₹") + (Number.isInteger(n) ? integer : decimals).format(Math.abs(n));
+  return (n < 0 ? "-₹" : "₹") + (Math.round(Math.abs(n) * 100) % 100 === 0 ? integer.format(Math.abs(n)) : Math.abs(n).toFixed(2));
 }
 export function percent(n: number | null, digits = 1) {
   if (n == null) return unavailable;
@@ -17,7 +16,7 @@ export function percent(n: number | null, digits = 1) {
 export const multiple = (n: number | null) => n == null ? unavailable : n.toFixed(2) + "×";
 const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 const timeFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
-export const dateLabel = (date: string | null) => date ? dayFormat.format(new Date(date)) : unavailable;
+export const dateLabel = (date: string | null) => date ? dayFormat.format(new Date(date)).replace(" Sept ", " Sep ") : unavailable;
 export const timeLabel = (date: string) => timeFormat.format(new Date(date)) + " IST";
 
 export function groups(data: Snapshot, day: string) {

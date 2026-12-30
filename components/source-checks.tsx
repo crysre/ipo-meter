@@ -13,15 +13,11 @@ const notes = {
   tie: "No majority. Showing the highest-priority source.",
   untimed: "Update times unavailable. Showing the highest-priority source.",
 };
-const statuses = {
-  verified: ["Verified", "text-good"], "cross-checked": ["Cross-checked", "text-brand"],
-  unconfirmed: ["Unconfirmed", "text-caution"],
-};
+const statuses = { verified: "Verified", "cross-checked": "Cross-checked", unconfirmed: "Unconfirmed" };
 
 export function Badge({ check, label }: { check?: Pick<Check, "status">; label?: string }) {
   if (!check) return null;
-  const [title, color] = statuses[check.status];
-  return <span className={"text-[11px] font-medium " + color}>{label ?? title}</span>;
+  return <span className={"confidence " + check.status}>{label ?? statuses[check.status]}</span>;
 }
 
 export function SourceLink({ url, children }: { url: string; children: React.ReactNode }) {
@@ -43,12 +39,12 @@ export function SourceChecks({ item }: { item: IPO }) {
   const disputes = item.conflicts.filter(c => c.method === "tie" || c.method === "untimed")
     .map(c => (labels[c.field] ?? c.field).toLowerCase());
   return <details className="comparison">
-    <summary>Source checks{disputes.length > 0 && " · No consensus on " + disputes.join(", ")}</summary>
+    <summary>{"Source checks" + (disputes.length ? " · No consensus on " + disputes.join(", ") : "")}</summary>
     {Object.entries(item.checks).map(([field, check]) => {
       const conflict = item.conflicts.find(c => c.field === field);
       const proof = check.proof;
-      return <section className="mt-3" key={field}>
-        <strong className="text-ink">{labels[field] ?? field}</strong> <Badge check={check} />
+      return <section key={field}>
+        <p><strong>{labels[field] ?? field}</strong> <Badge check={check} /></p>
         {proof && <div><SourceLink url={proof.url}>{proof.source}</SourceLink>
           {proof.published ? " · dated " + dateLabel(proof.published) :
             proof.asOf ? " · consolidated total as of " + timeLabel(proof.asOf) :
@@ -78,16 +74,16 @@ export function ListingChecks({ item }: { item: Listing }) {
   const label = p ? "Exchange verified" : item.status === "unconfirmed" ? "Awaiting verification" : "Cross-checked";
   return <details className="comparison">
     <summary>Source checks <Badge check={item} label={label} /></summary>
-    {p && <div className="my-2">
-      <strong className="text-ink">{p.exchange} · {p.symbol}</strong> · {p.isin}
+    {p && <div>
+      <p><strong>{p.exchange} · {p.symbol}</strong> · {p.isin}</p>
       <div><SourceLink url={p.issueUrl}>Final issue price {money(p.issuePrice)}</SourceLink> · checked {timeLabel(p.checkedAt)}</div>
-      <div><SourceLink url={p.openUrl}>Opening price {money(p.listingPrice)}</SourceLink> · {dateLabel(p.listingDate)} · {p.exchange === "NSE" ? "ZIP" : "CSV"}</div>
+      <div><SourceLink url={p.openUrl}>Opening price {money(p.listingPrice)}</SourceLink> · dated {dateLabel(p.listingDate)} · {p.exchange === "NSE" ? "ZIP" : "CSV"}</div>
     </div>}
     {item.reports.map(r => {
       const [name, url] = providers[r.sourceId];
       return <div key={r.sourceId}><SourceLink url={url}>{name}</SourceLink> · {money(r.issuePrice)} → {money(r.listingPrice)}
         {(r.issuePrice !== item.issuePrice || r.listingPrice !== item.listingPrice) && " · Different prices"}</div>;
     })}
-    <p className="mt-2">Listing gain = (listing price − issue price) ÷ issue price × 100</p>
+    <div>Listing gain = (listing price − issue price) ÷ issue price × 100</div>
   </details>;
 }

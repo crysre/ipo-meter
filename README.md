@@ -2,7 +2,7 @@
 
 Track Indian mainboard and SME IPOs, compare unofficial premiums and explore 30 days of listing gains.
 
-The Next.js App Router builds a static React interface using TypeScript and Tailwind CSS. TanStack Query reads the API, Zod validates its response and Recharts loads when you expand the listing distribution. The existing Node.js adapters, exchange checks and four-hour publisher run on the server. Drizzle stores validated snapshots in PostgreSQL when configured. The Git backup keeps the site usable during outages.
+The Next.js App Router builds a static React interface using TypeScript and Tailwind CSS. TanStack Query reads the API, and Zod validates its response. The interface retains the original IPO Chart layout and themes. The existing Node.js adapters, exchange checks and four-hour publisher run on the server. Drizzle stores validated snapshots in PostgreSQL when configured. The Git backup keeps the site usable during outages.
 
 ```
 React UI → /api/ipos → Runtime Cache, PostgreSQL or Git snapshot
@@ -179,7 +179,7 @@ lib/scheduler.js               4-hourly background refresh
 scripts/refresh.js             one-shot refresh for cron and CI
 test/verify.js                 data checks
 app/                           Next.js layout, page, data model and Tailwind styles
-components/                    dashboard, cards, chart, controls and evidence
+components/                    dashboard, cards, controls and evidence
 db/                            SQL migration, Drizzle schema and public CA certificate
 lib/archive.js                 validated database reads and writes with fallback
 public/data/ipos.json          mirror of the snapshot for static hosting

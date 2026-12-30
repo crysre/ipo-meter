@@ -1,19 +1,15 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { ChartColumn, Moon, RefreshCw, Search, Sun, TrendingUp } from "lucide-react";
 import { groups, matches, percent, sortIpos, sortListings, sorts, listingSorts, today } from "../app/model";
 import type { Group } from "../app/snapshot";
 import { useSnapshot } from "../app/use-snapshot";
 import { IpoCard, ListingCard } from "./cards";
-import { Button } from "./ui/button";
 
-const Distribution = dynamic(() => import("./distribution"), { ssr: false });
 const names = { upcoming: "Upcoming", live: "Live", closed: "Closed", listed: "Listing gains" };
 const empty = {
-  upcoming: "No upcoming IPOs right now", live: "No IPOs are open today",
-  closed: "No IPOs are awaiting listing", listed: "No listings in the last 30 days",
+  upcoming: "No upcoming IPOs", live: "No live IPOs", closed: "No closed IPOs",
+  listed: "No listing prices available in the past 30 days",
 };
 
 function ThemeButton() {
@@ -37,9 +33,10 @@ function ThemeButton() {
     setDark(!dark);
     try { localStorage.setItem("ipo-chart-theme", next); } catch { /* private browsing */ }
   }
-  return <Button variant="outline" className="size-11 px-0" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
-    {dark ? <Sun size={19}/> : <Moon size={19}/>}
-  </Button>;
+  return <button type="button" className="icon-btn" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
+    {dark ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg> :
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.6 8.6 0 0 1 10.6 3.5a8.6 8.6 0 1 0 9.9 9.9Z"/></svg>}
+  </button>;
 }
 
 function Summary({ data, listed, day }: { data: ReturnType<typeof groups>; listed: boolean; day: string }) {
@@ -52,26 +49,26 @@ function Summary({ data, listed, day }: { data: ReturnType<typeof groups>; liste
     ["Decliners", data.listed.filter(item => item.gainPercent < 0).length],
     ["Best debut", best ? percent(best.gainPercent, 2) : "—", best?.name],
   ] : [
-    ["Live", data.live.length], ["Closing today", closing.length, closing.length === 1 ? closing[0].name : null],
-    ["Highest GMP", high ? percent(high.gmpPercent) : "—", high?.name],
+    ["Live", data.live.length], ["Closing today", closing.length, closing.length === 1 ? closing[0].name : closing.length ? "" : "None"],
+    ["Highest GMP", high ? percent(high.gmpPercent) : "Not available", high?.name],
   ];
-  return <dl className="panel grid grid-cols-[1fr_1.2fr_1.6fr] divide-x divide-line py-4">
-    {stats.map(([label, value, note]) => <div className="min-w-0 px-3 sm:px-6" key={label}>
-      <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-1 text-xl leading-tight font-bold tracking-tight sm:text-2xl">{value}</dd>
-      {note && <dd className="mt-1 truncate text-xs text-muted" title={String(note)}>{note}</dd>}
+  return <section className="summary" aria-label="Summary">
+    {stats.map(([label, value, note], index) => <div className="sum-card" key={label}>
+      <div className="sum-label">{label}</div>
+      <div className="sum-value">{value}</div>
+      {index > 0 && <div className="sum-sub">{note}</div>}
     </div>)}
-  </dl>;
+  </section>;
 }
 
-function Footer() {
-  return <footer className="mt-8 space-y-2 border-t border-line pt-5 text-xs leading-relaxed text-muted">
-    <p>GMP is an unofficial grey-market quote. It changes throughout the day and does not guarantee a listing price. This chart is for information only.</p>
-    <p>We compare <a href="https://www.alphave.in/ipo">Alphave</a>, <a href="https://ipomaster.net/">IPO Master</a>, <a href="https://www.5paisa.com/ipo/initial-public-offerings">5paisa</a>, <a href="https://www.moneycontrol.com/ipo/">Moneycontrol</a> and <a href="https://groww.in/ipo">Groww</a>. GMP uses the median. Expand Source checks for competing prices and official documents.</p>
-    <details><summary className="font-semibold">How verification works</summary>
-      <p className="mt-2">Verified IPO terms come from <a href="https://www.nseindia.in/market-data/all-upcoming-issues-ipo">NSE</a> or a reviewed filing. A majority earns Cross-checked, as does a match between 5paisa and Moneycontrol when the other two disagree. Ties favour 5paisa, Moneycontrol, IPO Master and Alphave, in that order.</p>
-      <p>Unconfirmed figures lack a second source, consensus or comparable timestamps. Exchange verified means the exchange confirmed the final issue price and opening price. Otherwise two matching provider pairs earn Cross-checked. We retry incomplete listing checks every four hours.</p>
-    </details>
+function Footer({ updated }: { updated: string }) {
+  return <footer className="footer">
+    <p id="updated">{updated}</p>
+    <p>GMP is an unofficial, unregulated grey-market quote reported by third parties. It is not a price, a prediction or investment advice, and it changes through the day. This page is information only: it is not a recommendation to buy or sell.</p>
+    <p className="sources">Sources include <a href="https://www.alphave.in/ipo" target="_blank" rel="noopener">Alphave</a>, <a href="https://ipomaster.net" target="_blank" rel="noopener">IPO Master</a>, <a href="https://www.5paisa.com/ipo/initial-public-offerings" target="_blank" rel="noopener">5paisa</a> and <a href="https://groww.in/ipo" target="_blank" rel="noopener">Groww</a>.</p>
+    <p>Verified figures come from <a href="https://www.nseindia.in/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener">NSE</a> or a reviewed filing. Cross-checked means multiple sources agree by majority, or 5paisa and <a href="https://www.moneycontrol.com/ipo/" target="_blank" rel="noopener">Moneycontrol</a> agree while the other two differ. Unconfirmed figures lack agreement, comparable update times or a second source.</p>
+    <p>For IPO terms, ties favour 5paisa, then Moneycontrol, IPO Master and Alphave. GMP uses the median of reported quotes. Expand “Source checks” to see the evidence.</p>
+    <p>In Listing gains, “Exchange verified” means the exchange confirmed both prices. “Cross-checked” means at least two providers agree on the pair. Other results await verification. We retry missing reports every four hours.</p>
   </footer>;
 }
 
@@ -81,7 +78,6 @@ export function Dashboard() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<keyof typeof sorts>("gmpPercent");
   const [listingSort, setListingSort] = useState<keyof typeof listingSorts>("recent");
-  const [chart, setChart] = useState(false);
   useEffect(() => {
     function syncHash() { setTab(location.hash === "#listing-gains" ? "listed" : "live"); }
     syncHash();
@@ -98,51 +94,46 @@ export function Dashboard() {
   const active = grouped && tab !== "listed" ? sortIpos(grouped[tab].filter(matches(query)), sort) : [];
   const listings = grouped && listed ? sortListings(grouped.listed.filter(matches(query)), listingSort) : [];
   const options = listed ? listingSorts : sorts;
-  return <main className="mx-auto max-w-3xl space-y-4 px-3 pt-6 pb-12 sm:px-6 sm:pt-10">
-    <header className="flex items-center gap-2">
-      <h1 className="mr-auto flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
-        <span className="hidden rounded-xl bg-blue-700 p-2 text-white min-[380px]:block"><TrendingUp size={22}/></span>IPO Meter
-      </h1>
-      <ThemeButton />
-      <Button onClick={refresh} disabled={busy} aria-busy={busy} className="px-3">
-        <RefreshCw className={busy ? "motion-safe:animate-spin" : ""} size={15}/>Refresh
-      </Button>
+  const updated = data ? "Last updated " + data.fetchedAtIst + " IST · scheduled every " + data.refreshHours + " hours" +
+    (now - Date.parse(data.fetchedAt) > data.refreshHours * 3600000 ? " · Update overdue" : "") +
+    (data.sources.some(s => !s.ok || s.partial) ? " · Partial source coverage" : "") +
+    (isError ? " · Showing saved data" : "") : isError ? "No data loaded." : "Loading…";
+
+  return <main className="wrap">
+    <header className="topbar">
+      <h1 className="title">IPO Chart</h1>
+      <div className="topbar-actions">
+        <ThemeButton />
+        <button type="button" className="pill-btn" onClick={refresh} aria-busy={busy} disabled={busy}>
+          {busy && data ? "Refreshing…" : "Refresh"}
+        </button>
+      </div>
     </header>
     {data && grouped ? <>
-      <p className="text-xs text-muted" id="updated">Last updated {data.fetchedAtIst} IST · Every {data.refreshHours} hours
-        {now - Date.parse(data.fetchedAt) > data.refreshHours * 3600000 && " · Update overdue"}
-        {data.sources.some(s => !s.ok || s.partial) && " · Partial source coverage"}
-        {isError && " · Showing saved data"}</p>
       <Summary data={grouped} listed={listed} day={day}/>
-      <div role="group" aria-label="IPO groups" className="grid grid-cols-2 gap-1 rounded-2xl bg-paper p-1 min-[565px]:grid-cols-4">
+      <div role="group" aria-label="IPO groups" className="tabs">
         {(Object.keys(names) as Group[]).map(group =>
-          <Button key={group} variant="tab" className="px-1 text-[13px]" aria-pressed={group === tab}
-            onClick={() => select(group)}>{names[group]} ({grouped[group].length})</Button>)}
+          <button key={group} type="button" className="tab" aria-pressed={group === tab}
+            onClick={() => select(group)}>{names[group] + " ("}<span data-count={group}>{grouped[group].length}</span>)</button>)}
       </div>
-      <div className="flex gap-2">
-        <label className="relative min-w-0 grow">
-          <Search size={16} className="absolute top-3.5 left-3 text-muted" aria-hidden/>
-          <input type="search" className="field w-full pl-9" placeholder="Search company" aria-label="Search by company name"
-            value={query} onChange={event => setQuery(event.target.value)} />
-        </label>
-        <select className="field max-w-[46%]" aria-label={listed ? "Sort listings" : "Sort by"}
+      <div className="controls">
+        <input type="search" className="search" placeholder="Search company" aria-label="Search by company name"
+          autoComplete="off" value={query} onChange={event => setQuery(event.target.value)} />
+        <select className="sort" aria-label={listed ? "Sort listings" : "Sort by"}
           value={listed ? listingSort : sort} onChange={event => listed
             ? setListingSort(event.target.value as keyof typeof listingSorts)
             : setSort(event.target.value as keyof typeof sorts)}>
           {Object.entries(options).map(([field, label]) => <option key={field} value={field}>{label}</option>)}
         </select>
-        {listed && <Button variant="outline" aria-label="Show gain distribution" aria-pressed={chart}
-          className="size-11 px-0 aria-pressed:text-brand" onClick={() => setChart(!chart)}><ChartColumn size={19}/></Button>}
       </div>
-      {listed && <p className="text-xs leading-relaxed text-muted">Last 30 days · Final issue price to opening price. We use NSE for dual listings and BSE for BSE-only listings. Reports may arrive after market close.</p>}
-      {listed && chart && listings.length > 0 && <Distribution items={listings}/>}
-      <section className="space-y-3" aria-live="polite" aria-busy={busy} aria-label={names[tab]}>
+      {listed && <p id="listing-note">Last 30 days · Gain or loss from the final issue price to the opening price. We use NSE for dual listings and BSE for BSE-only listings. Exchange reports may arrive after market close.</p>}
+      <section className="list" aria-live="polite" aria-busy={busy} aria-label={names[tab]}>
         {active.map(item => <IpoCard key={item.key + item.openDate} item={item} />)}
         {listings.map(item => <ListingCard key={item.key + item.listingDate} item={item} />)}
-        {!active.length && !listings.length && <p className="panel py-9 text-center text-muted">{query.trim() ? "No IPOs match your search" : empty[tab]}</p>}
       </section>
-    </> : <p role="status" className="panel p-6 text-center">{isError ? "Could not load IPO data. Try Refresh." : "Loading IPOs…"}</p>}
-    <Footer />
-    {message && <p className="panel fixed bottom-5 left-1/2 z-10 -translate-x-1/2 px-4 py-3 text-center" role="status">{message}</p>}
+      {!active.length && !listings.length && <p className="empty">{query.trim() ? "No IPOs match your search" : empty[tab]}</p>}
+    </> : isError && <p className="empty">Could not load IPO data. Tap Refresh to try again.</p>}
+    <Footer updated={updated} />
+    {message && <div className="toast" role="status">{message}</div>}
   </main>;
 }
