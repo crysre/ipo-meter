@@ -9,6 +9,7 @@
 const store = require('../lib/store');
 const { refresh } = require('../lib/refresh');
 const { backup } = require('../lib/publication');
+const { archiveSnapshot } = require('../lib/archive');
 
 (async () => {
   const started = Date.now();
@@ -21,6 +22,7 @@ const { backup } = require('../lib/publication');
       if (result.action === 'mirror') {
         snapshot = result.snapshot;
         store.writeSnapshot(snapshot);
+        await archiveSnapshot(snapshot);
       }
     }
     if (!snapshot) snapshot = await refresh();

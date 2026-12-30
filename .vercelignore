@@ -1,0 +1,9 @@
+.env
+.env.*
+*.exe
+*.mp4
+.next
+out
+test-results
+playwright-report
+data/ipos.prev.json

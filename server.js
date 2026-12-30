@@ -7,10 +7,14 @@ const store = require('./lib/store');
 const { refresh } = require('./lib/refresh');
 const { startScheduler } = require('./lib/scheduler');
 const { latest, windowStart, INTERVAL } = require('./lib/publication');
+const { newestSnapshot, fromArchive } = require('./lib/archive');
 
 const canRefresh = !process.env.VERCEL;
 const PORT = Number(process.env.PORT || 3000);
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const PUBLIC_DIR = path.join(__dirname, 'out');
+const dev = process.argv.includes('--dev');
+const app = dev ? require('next')({ dev: true, webpack: true, hostname: 'localhost', port: PORT }) : null;
+const nextHandler = app?.getRequestHandler();
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -51,9 +55,9 @@ function sendFile(res, filePath, cacheControl) {
 
 async function currentSnapshot() {
   const disk = store.readSnapshot();
-  if (canRefresh) return { snapshot: disk, origin: 'local' };
+  if (canRefresh) return { snapshot: await newestSnapshot(disk), origin: 'local' };
   const snapshot = await latest(disk);
-  return { snapshot, origin: snapshot === disk ? 'github' : 'vercel' };
+  return { snapshot, origin: snapshot === disk ? 'github' : fromArchive(snapshot) ? 'postgres' : 'vercel' };
 }
 
 async function snapshotOrEmpty(res) {
@@ -131,6 +135,7 @@ async function handle(req, res) {
     return sendFile(res, store.SNAPSHOT_PATH, 'no-store');
   }
 
+  if (nextHandler) return nextHandler(req, res);
   const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
   const resolved = path.resolve(PUBLIC_DIR, relative);
   if (!resolved.startsWith(PUBLIC_DIR + path.sep) && resolved !== PUBLIC_DIR) {
@@ -150,10 +155,17 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`IPO Chart running on http://localhost:${PORT}`);
-  console.log(`Snapshot: ${store.SNAPSHOT_PATH}`);
-  if (canRefresh) startScheduler();
+async function start() {
+  if (app) await app.prepare();
+  server.listen(PORT, dev ? '127.0.0.1' : undefined, () => {
+    console.log(`IPO Meter running on http://localhost:${PORT}`);
+    console.log(`Snapshot: ${store.SNAPSHOT_PATH}`);
+    if (canRefresh && !dev && !process.argv.includes('--no-scheduler')) startScheduler();
+  });
+}
+start().catch(error => {
+  console.error('Server startup failed', error.message);
+  process.exitCode = 1;
 });
 
 process.on('SIGTERM', () => {

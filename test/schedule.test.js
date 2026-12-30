@@ -33,7 +33,8 @@ function setup() {
 
 test('private Vercel schedule has six UTC windows and two recovery attempts in each', async () => {
   assert.equal(config.framework, null);
-  assert.equal(config.outputDirectory, 'public');
+  assert.equal(config.outputDirectory, 'out');
+  assert.equal(config.buildCommand, 'npm run build');
   const schedule = config.schedules['ipo-refresh'];
   assert.equal(schedule.schedule, '0,20,40 */4 * * *');
   assert.equal(schedule.timezone, 'UTC');

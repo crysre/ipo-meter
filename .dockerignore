@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+node_modules
+out
+.next
+*.exe
+*.mp4
+test-results
+playwright-report

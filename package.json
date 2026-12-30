@@ -8,17 +8,48 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node server.js",
-    "refresh": "node scripts/refresh.js",
-    "test": "node --test test/regression.test.js test/reconciliation.test.js test/official.test.js test/schedule.test.js test/listings.test.js test/exchange.test.js",
+    "dev": "node --env-file-if-exists=.env server.js --dev",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.mjs",
+    "start": "node --env-file-if-exists=.env server.js",
+    "refresh": "node --env-file-if-exists=.env scripts/refresh.js",
+    "test": "npm run test:server && vitest run",
+    "test:server": "node --test test/regression.test.js test/reconciliation.test.js test/official.test.js test/schedule.test.js test/listings.test.js test/exchange.test.js",
+    "test:e2e": "playwright test",
     "verify": "node test/verify.js"
   },
   "license": "MIT",
   "dependencies": {
+    "@radix-ui/react-slot": "1.5.6",
+    "@tanstack/react-query": "5.109.0",
     "@vercel/functions": "4.0.8",
     "@vercel/schedules": "0.1.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
     "csv-parse": "7.0.3",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.97.0",
+    "next": "16.5.3",
+    "postgres": "4.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "tailwind-merge": "3.7.3",
     "unpdf": "3.1.0",
-    "yauzl": "3.4.0"
+    "yauzl": "3.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   }
 }

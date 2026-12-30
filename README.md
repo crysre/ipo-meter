@@ -1,42 +1,54 @@
-# IPO Chart
+# IPO Meter
 
-One screen for Indian IPO grey-market premium: mainboard and SME, live, upcoming and recently closed, in an iOS-style mobile layout.
+Track Indian mainboard and SME IPOs, compare unofficial premiums and explore 30 days of listing gains.
 
-The chart never scrapes in the browser. A small Node service rebuilds a snapshot from public IPO sites every 4 hours, stores it as JSON, and the page renders whatever is stored.
+The Next.js App Router builds a static React interface using TypeScript and Tailwind CSS. TanStack Query reads the API, Zod validates its response and Recharts loads when you expand the listing distribution. The existing Node.js adapters, exchange checks and four-hour publisher run on the server. Drizzle stores validated snapshots in PostgreSQL when configured. The Git backup keeps the site usable during outages.
 
 ```
-browser  ──GET /api/ipos──▶  server  ──▶  data/ipos.json
-                               │
-                               └── every 4h: five feeds ──▶ NSE and filings ──▶ merge ──▶ snapshot
+React UI → /api/ipos → Runtime Cache, PostgreSQL or Git snapshot
+Refresh → five feeds → NSE and BSE evidence → validation → snapshot
 ```
 
 ## Run it locally
 
-Use Node 22 or newer. The Vercel publisher uses the official Schedules and Functions packages.
+Use a current Node 22 LTS or newer. The checked-in data is sufficient for local development. Run these commands in the repository root.
 
 ```bash
-cd ipo-gmp-chart
 npm ci
-npm run refresh      # build a fresh snapshot from the sources (needs internet)
-npm start            # http://localhost:3000
+npm run dev         # http://localhost:3000, with hot reload and local API routes
 ```
 
-`npm start` also starts the background refresher: it checks every 15 minutes and rebuilds the snapshot when it is older than 4 hours.
+For production, run `npm run build` then `npm start`. The static export goes to `out/`. On a standalone Node host the scheduler checks every 15 minutes and refreshes stale data. Development mode leaves background updates off. The local Refresh button fetches the external sources and writes a new snapshot.
 
 | Command | What it does |
 | --- | --- |
+| `npm run typecheck` | Check component and API types. |
+| `npm run db:setup` | Create the private database archive and verify the first snapshot. |
+| `npm run test:e2e` | Test the production build at mobile and desktop sizes. Run `npx playwright install chromium` once and `npm run build` first. |
 | `npm run refresh` | One fetch + merge + write, then exit. Used by cron and CI. |
 | `npm test` | Offline regression tests for parsers, source conflicts, calculations and refresh failures. |
 | `npm run verify` | Data checks: the maths, the grouping rules, "never invent a value". |
 | `PORT=8080 npm start` | Serve on another port. |
 
+## Database setup
+
+1. Copy `.env.example` to `.env`. Keep the private file out of Git. Use the Supabase **Connect → Direct → Transaction pooler** URI for `DATABASE_URL`. Percent-encode special characters in the password. Never use a public client environment variable for it.
+2. Run `npm run db:setup`. This uses a transaction to create `ipo_meter.snapshots`, enable row-level security, insert the validated Git snapshot and compare the stored data with the input. It is safe to repeat. The connection uses the [Supabase CA](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) for certificate verification and disables prepared statements for transaction pooling.
+3. For hosted persistence, configure the same server-only secret in the Vercel environment and GitHub Actions repository secrets. Local files are excluded from deployments. Keep separate preview and production databases when testing writes. Without a connection the Vercel cache and Git snapshot still work.
+
+The archive stores each publication once by timestamp. The application falls back to the latest validated database snapshot when the runtime cache misses, then to disk. To test changes offline, `npm test` runs the SQL migration against a disposable PGlite database.
+
+## Where to start learning
+
+Try adding a filter in `components/dashboard.tsx`. The data model lives in `app/snapshot.ts`, pure filtering and sorting functions are in `app/model.ts`, and the tests live in `test/ui.test.tsx` and `e2e/dashboard.spec.ts`. The reusable button follows the shadcn/ui component pattern.
+
 ## Deploy it
 
 ### Option A - a Node host (Render, Railway, Fly, a VPS)
 
-Any host that runs `node server.js` works. Nothing to build.
+Build the frontend before starting `node server.js`.
 
-- **Render** runs `npm ci --omit=dev --ignore-scripts`, then `node server.js`. Use `/api/health` for health checks. The free plan resets its ephemeral disk to the committed snapshot on deploy.
+- **Render** runs `npm ci --include=dev --ignore-scripts && npm run build`, then `node server.js`. Use `/api/health` for health checks.
 - **With a persistent disk** (Render paid, Fly volume, VPS): mount it and set `SNAPSHOT_PATH` to a file on it, e.g. `SNAPSHOT_PATH=/var/data/ipos.json`. The snapshot then survives restarts.
 - **Docker**: `docker build -t ipo-chart . && docker run -p 3000:3000 ipo-chart`. A `render.yaml` and `Dockerfile` are included.
 
@@ -44,9 +56,11 @@ The in-process scheduler covers the 4-hourly refresh on any always-on host. If t
 
 ### Option B - Vercel and GitHub Actions (production)
 
+The Vercel configuration uses the static Next.js export and separate Node API functions. The private schedule remains attached to `api/scheduled-refresh.js`. The CI workflow runs type checking, tests, snapshot validation, a production build and Playwright on code pushes and pull requests. Only the main branch refresh workflow can commit snapshot backups.
+
 1. [Vercel Schedules](https://vercel.com/docs/schedules) invokes a private function at 00:00, 04:00, 08:00, 12:00, 16:00 and 20:00 UTC. These windows start at 01:30, 05:30, 09:30, 13:30, 17:30 and 21:30 IST. Vercel can start jobs within a [15-minute window on Hobby](https://vercel.com/docs/schedules/limits). Allow additional time to fetch and check data.
 2. At minutes 20 and 40 the same job checks for a missed update. A snapshot already fetched in that four-hour window makes the check a no-op. Runs use fixed UTC boundaries so a late start cannot delay the next scheduled window.
-3. The function runs the same checks as `npm run verify` before writing to [Runtime Cache](https://vercel.com/docs/runtime-cache). Keep the API and publisher in the same function region. The API uses the newer valid copy from the cache or the deployed Git snapshot. A cache miss or eviction falls back to Git.
+3. The function runs the same checks as `npm run verify` before writing to [Runtime Cache](https://vercel.com/docs/runtime-cache). Keep the API and publisher in the same function region. A cache miss or eviction falls back to the newer validated copy in PostgreSQL or Git.
 4. GitHub Actions requests a backup check at minute 43 of every hour. If Git already has this window, it skips the update. Otherwise it verifies and commits the current Vercel snapshot or rebuilds directly from the feeds if necessary. Code pushes and manual runs always rebuild. The data commit deploys to Vercel without triggering another Actions run.
 5. Check `/api/health` for the served timestamp, origin, freshness and next nominal window. The page checks for a due update every two minutes while visible and when returning to the tab. Refresh also checks immediately. The public endpoint never starts a production scrape.
 
@@ -164,9 +178,10 @@ lib/store.js                   snapshot read/write, atomic replace, staleness
 lib/scheduler.js               4-hourly background refresh
 scripts/refresh.js             one-shot refresh for cron and CI
 test/verify.js                 data checks
-public/index.html              the page
-public/styles.css              all styling; every colour is a CSS variable
-public/app.js                  rendering, tabs, search, sort, theme
+app/                           Next.js layout, page, data model and Tailwind styles
+components/                    dashboard, cards, chart, controls and evidence
+db/                            SQL migration, Drizzle schema and public CA certificate
+lib/archive.js                 validated database reads and writes with fallback
 public/data/ipos.json          mirror of the snapshot for static hosting
 data/ipos.json                 the snapshot
 data/ipos.prev.json            previous good snapshot (written from the second refresh on)
@@ -179,7 +194,7 @@ Dockerfile, render.yaml        container and one-click host config
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /api/ipos` | The stored snapshot, plus `stale` and `ageSeconds`. |
-| `POST /api/refresh` | Fetch now. `200 {ok:true,...}`, or `502 {ok:false,error}` with the old snapshot kept. |
+| `POST /api/refresh` | Standalone Node only. The public Vercel function returns 405. |
 | `GET /api/health` | Snapshot presence, age and staleness. |
 | `GET /data/ipos.json` | The snapshot as a plain file. |
 

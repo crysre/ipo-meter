@@ -3,3 +3,11 @@ data/ipos.prev.json
 data/*.tmp-*
 .DS_Store
 .env
+.env.*
+!.env.example
+.next/
+out/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts

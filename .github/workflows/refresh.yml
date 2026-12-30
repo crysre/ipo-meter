@@ -40,10 +40,14 @@ jobs:
 
       - name: Back up this window or recover a missed refresh
         if: github.event_name == 'schedule'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/refresh.js --backup
 
       - name: Fetch sources and rebuild the snapshot
         if: github.event_name != 'schedule'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/refresh.js
 
       - name: Check the snapshot

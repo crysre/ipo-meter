@@ -1,12 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "public",
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
   "functions": {
+    "api/ipos.js": { "includeFiles": "db/supabase-ca.crt" },
+    "api/health.js": { "includeFiles": "db/supabase-ca.crt" },
     "api/scheduled-refresh.js": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }],
       "maxDuration": 180,
-      "includeFiles": "data/*.json"
+      "includeFiles": "{data/*.json,db/supabase-ca.crt}"
     }
   },
   "schedules": {
